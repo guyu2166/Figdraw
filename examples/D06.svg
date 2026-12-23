@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="1240" viewBox="0 0 1050 1240">
+<title>温度传感器标定与逐点验证算法</title>
+<g font-family="'Times New Roman',SimSun" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="0" y="0" width="1050" height="1240" rx="0" fill="white" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="103.0" y="16" width="192" height="64" rx="32" fill="white" stroke="black" stroke-width="2" stroke-dasharray="none"/>
+<text x="199" y="56.625" font-size="25" fill="black">开始</text>
+<path d="M199 80 L199 103" stroke="black" stroke-width="2" fill="none"/>
+<path d="M199 116 L206.41 103.0 L191.59 103.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="26.0" y="116" width="346" height="64" rx="0" fill="white" stroke="black" stroke-width="2" stroke-dasharray="none"/>
+<text x="199" y="156.625" font-size="25" fill="black">读取标定点数据</text>
+<path d="M199 180 L199 203" stroke="black" stroke-width="2" fill="none"/>
+<path d="M199 216 L206.41 203.0 L191.59 203.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="26.0" y="216" width="346" height="64" rx="0" fill="white" stroke="black" stroke-width="2" stroke-dasharray="none"/>
+<text x="199" y="256.625" font-size="25" fill="black">拟合并保存换算公式</text>
+<path d="M199 280 L199 314" stroke="black" stroke-width="2" fill="none"/>
+<path d="M199 327 L206.41 314.0 L191.59 314.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M199 327 l175 61 -175 61 -175 -61 Z" stroke="black" stroke-width="2" fill="none"/>
+<text x="199" y="396.28" font-size="24" fill="black">需要验证？</text>
+<path d="M374 388 L436 388" stroke="black" stroke-width="2" fill="none"/>
+<path d="M449 388 L436.0 380.59 L436.0 395.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="410" y="372.935" font-size="23" fill="black">是</text>
+<path d="M199 449 L199 1139" stroke="black" stroke-width="2" fill="none"/>
+<path d="M199 1152 L206.41 1139.0 L191.59 1139.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="174" y="487.935" font-size="23" fill="black">否</text>
+<rect x="449.0" y="356" width="322" height="64" rx="0" fill="white" stroke="black" stroke-width="2" stroke-dasharray="none"/>
+<text x="610" y="396.625" font-size="25" fill="black">读取首个验证点的数据</text>
+<path d="M610 420 L610 452" stroke="black" stroke-width="2" fill="none"/>
+<path d="M610 465 L617.41 452.0 L602.59 452.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="460.0" y="465" width="300" height="64" rx="0" fill="white" stroke="black" stroke-width="2" stroke-dasharray="none"/>
+<text x="610" y="505.625" font-size="25" fill="black">选取该点首条记录</text>
+<path d="M610 529 L610 561" stroke="black" stroke-width="2" fill="none"/>
+<path d="M610 574 L617.41 561.0 L602.59 561.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="440.0" y="574" width="340" height="64" rx="0" fill="white" stroke="black" stroke-width="2" stroke-dasharray="none"/>
+<text x="610" y="614.625" font-size="25" fill="black">换算温度并计算测温误差</text>
+<path d="M610 638 L610 666" stroke="black" stroke-width="2" fill="none"/>
+<path d="M610 679 L617.41 666.0 L602.59 666.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M610 679 l175 61 -175 61 -175 -61 Z" stroke="black" stroke-width="2" fill="none"/>
+<text x="610" y="748.28" font-size="24" fill="black">有未处理记录？</text>
+<path d="M610 801 L610 835" stroke="black" stroke-width="2" fill="none"/>
+<path d="M610 848 L617.41 835.0 L602.59 835.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="585" y="832.435" font-size="23" fill="black">否</text>
+<rect x="427.0" y="848" width="366" height="64" rx="0" fill="white" stroke="black" stroke-width="2" stroke-dasharray="none"/>
+<text x="610" y="888.625" font-size="25" fill="black">记录该点的最大绝对误差</text>
+<path d="M610 912 L610 940" stroke="black" stroke-width="2" fill="none"/>
+<path d="M610 953 L617.41 940.0 L602.59 940.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M610 953 l175 61 -175 61 -175 -61 Z" stroke="black" stroke-width="2" fill="none"/>
+<text x="610" y="1022.28" font-size="24" fill="black">还有验证点？</text>
+<path d="M610 1075 L610 1115" stroke="black" stroke-width="2" fill="none"/>
+<path d="M610 1128 L617.41 1115.0 L602.59 1115.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="585" y="1109.43" font-size="23" fill="black">否</text>
+<rect x="414" y="1128" width="392" height="96" rx="0" fill="white" stroke="black" stroke-width="2" stroke-dasharray="none"/>
+<text x="610" y="1168.38" font-size="25" fill="black">比较各点最大绝对误差与限值</text>
+<text x="610" y="1200.88" font-size="25" fill="black">保存验证结果</text>
+<path d="M414 1184 L308 1184" stroke="black" stroke-width="2" fill="none"/>
+<path d="M295 1184 L308.0 1191.41 L308.0 1176.59 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="103.0" y="1152" width="192" height="64" rx="32" fill="white" stroke="black" stroke-width="2" stroke-dasharray="none"/>
+<text x="199" y="1192.62" font-size="25" fill="black">结束</text>
+<path d="M785 740 L859 740 L859 679" stroke="black" stroke-width="2" fill="none"/>
+<path d="M859 666 L851.59 679.0 L866.41 679.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="818" y="724.935" font-size="23" fill="black">是</text>
+<rect x="806" y="552" width="106" height="114" rx="0" fill="white" stroke="black" stroke-width="2" stroke-dasharray="none"/>
+<text x="859" y="587.99" font-size="22" fill="black">选取</text>
+<text x="859" y="616.59" font-size="22" fill="black">下一条</text>
+<text x="859" y="645.19" font-size="22" fill="black">记录</text>
+<path d="M806 606 L793 606" stroke="black" stroke-width="2" fill="none"/>
+<path d="M780 606 L793.0 613.41 L793.0 598.59 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M785 1014 L975 1014 L975 925" stroke="black" stroke-width="2" fill="none"/>
+<path d="M975 912 L967.59 925.0 L982.41 925.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="820" y="998.935" font-size="23" fill="black">是</text>
+<rect x="925" y="754" width="100" height="158" rx="0" fill="white" stroke="black" stroke-width="2" stroke-dasharray="none"/>
+<text x="975" y="797.69" font-size="22" fill="black">读取</text>
+<text x="975" y="826.29" font-size="22" fill="black">下一个</text>
+<text x="975" y="854.89" font-size="22" fill="black">验证点</text>
+<text x="975" y="883.49" font-size="22" fill="black">的数据</text>
+<path d="M975 754 L975 497 L773 497" stroke="black" stroke-width="2" fill="none"/>
+<path d="M760 497 L773.0 504.41 L773.0 489.59 Z" stroke="black" stroke-width="1" fill="black"/>
+</g></svg>

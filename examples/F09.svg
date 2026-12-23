@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
+<title>Physics-constrained recurrent model of indoor temperature</title>
+<g font-family="'Times New Roman',SimSun" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="0" y="0" width="1600" height="1040" rx="0" fill="white" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="93" y="54.35" font-size="30" fill="black">Input</text>
+<text x="345" y="54.35" font-size="30" fill="black">LSTM 1</text>
+<text x="613" y="54.35" font-size="30" fill="black">LSTM 2</text>
+<text x="900" y="54.35" font-size="30" fill="black">Shared dense layers</text>
+<text x="1174" y="54.35" font-size="30" fill="black">Prediction</text>
+<text x="1431" y="54.35" font-size="30" fill="black">Constraint</text>
+<rect x="751" y="83" width="298" height="457" rx="28" fill="white" stroke="#ABABAB" stroke-width="3" stroke-dasharray="none"/>
+<rect x="1098" y="83" width="152" height="457" rx="18" fill="#FFC18F" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="1325" y="83" width="217" height="457" rx="20" fill="#F5F8FD" stroke="#748EAB" stroke-width="3" stroke-dasharray="12 6"/>
+<circle cx="93" cy="147" r="43" fill="#242424"/>
+<text x="93" y="156.92" font-size="31" fill="white">x<tspan dy="7" font-size="70%">0</tspan><tspan dy="-7">&#8203;</tspan></text>
+<path d="M142 147 L250 147" stroke="black" stroke-width="3" fill="none"/>
+<path d="M263 147 L250.0 139.59 L250.0 154.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="267" y="109" width="156" height="76" rx="10" fill="#D8DFED" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="345" y="157.005" font-size="29" fill="black">LSTM</text>
+<path d="M321 187 L321 251" stroke="black" stroke-width="3" fill="none"/>
+<path d="M321 264 L328.41 251.0 L313.59 251.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="297" y="230.97" font-size="26" fill="black">h</text>
+<path d="M369 187 L369 251" stroke="black" stroke-width="3" fill="none"/>
+<path d="M369 264 L376.41 251.0 L361.59 251.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="393" y="230.97" font-size="26" fill="black">c</text>
+<rect x="535" y="109" width="156" height="76" rx="10" fill="#D8DFED" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="613" y="157.005" font-size="29" fill="black">LSTM</text>
+<path d="M589 187 L589 251" stroke="black" stroke-width="3" fill="none"/>
+<path d="M589 264 L596.41 251.0 L581.59 251.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="565" y="230.97" font-size="26" fill="black">h</text>
+<path d="M637 187 L637 251" stroke="black" stroke-width="3" fill="none"/>
+<path d="M637 264 L644.41 251.0 L629.59 251.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="661" y="230.97" font-size="26" fill="black">c</text>
+<path d="M425 147 L520 147" stroke="black" stroke-width="3" fill="none"/>
+<path d="M533 147 L520.0 139.59 L520.0 154.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M693 147 L744 147" stroke="black" stroke-width="3" fill="none"/>
+<path d="M757 147 L744.0 139.59 L744.0 154.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M806 123 L993 123" stroke="#545454" stroke-width="2" fill="none"/>
+<path d="M806 123 L993 171" stroke="#545454" stroke-width="2" fill="none"/>
+<circle cx="806" cy="123" r="15" fill="#828282"/>
+<circle cx="993" cy="123" r="15" fill="#828282"/>
+<path d="M806 171 L993 123" stroke="#545454" stroke-width="2" fill="none"/>
+<path d="M806 171 L993 171" stroke="#545454" stroke-width="2" fill="none"/>
+<circle cx="806" cy="171" r="15" fill="#828282"/>
+<circle cx="993" cy="171" r="15" fill="#828282"/>
+<path d="M1049 147 L1084 147" stroke="black" stroke-width="3" fill="none"/>
+<path d="M1097 147 L1084.0 139.59 L1084.0 154.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="1174" y="157.88" font-size="34" fill="#242424">f<tspan dy="7" font-size="70%">0</tspan><tspan dy="-7">&#8203;</tspan></text>
+<circle cx="93" cy="306" r="43" fill="#242424"/>
+<text x="93" y="315.92" font-size="31" fill="white">x<tspan dy="7" font-size="70%">1</tspan><tspan dy="-7">&#8203;</tspan></text>
+<path d="M142 306 L250 306" stroke="black" stroke-width="3" fill="none"/>
+<path d="M263 306 L250.0 298.59 L250.0 313.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="267" y="268" width="156" height="76" rx="10" fill="#D8DFED" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="345" y="316.005" font-size="29" fill="black">LSTM</text>
+<rect x="535" y="268" width="156" height="76" rx="10" fill="#D8DFED" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="613" y="316.005" font-size="29" fill="black">LSTM</text>
+<path d="M425 306 L520 306" stroke="black" stroke-width="3" fill="none"/>
+<path d="M533 306 L520.0 298.59 L520.0 313.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M693 306 L744 306" stroke="black" stroke-width="3" fill="none"/>
+<path d="M757 306 L744.0 298.59 L744.0 313.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M806 282 L993 282" stroke="#545454" stroke-width="2" fill="none"/>
+<path d="M806 282 L993 330" stroke="#545454" stroke-width="2" fill="none"/>
+<circle cx="806" cy="282" r="15" fill="#828282"/>
+<circle cx="993" cy="282" r="15" fill="#828282"/>
+<path d="M806 330 L993 282" stroke="#545454" stroke-width="2" fill="none"/>
+<path d="M806 330 L993 330" stroke="#545454" stroke-width="2" fill="none"/>
+<circle cx="806" cy="330" r="15" fill="#828282"/>
+<circle cx="993" cy="330" r="15" fill="#828282"/>
+<path d="M1049 306 L1084 306" stroke="black" stroke-width="3" fill="none"/>
+<path d="M1097 306 L1084.0 298.59 L1084.0 313.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="1174" y="316.88" font-size="34" fill="#242424">f<tspan dy="7" font-size="70%">1</tspan><tspan dy="-7">&#8203;</tspan></text>
+<circle cx="93" cy="476" r="43" fill="#242424"/>
+<text x="93" y="485.92" font-size="31" fill="white">x<tspan dy="7" font-size="70%">N</tspan><tspan dy="-7">&#8203;</tspan></text>
+<path d="M142 476 L250 476" stroke="black" stroke-width="3" fill="none"/>
+<path d="M263 476 L250.0 468.59 L250.0 483.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="267" y="438" width="156" height="76" rx="10" fill="#D8DFED" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="345" y="486.005" font-size="29" fill="black">LSTM</text>
+<rect x="535" y="438" width="156" height="76" rx="10" fill="#D8DFED" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="613" y="486.005" font-size="29" fill="black">LSTM</text>
+<path d="M425 476 L520 476" stroke="black" stroke-width="3" fill="none"/>
+<path d="M533 476 L520.0 468.59 L520.0 483.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M693 476 L744 476" stroke="black" stroke-width="3" fill="none"/>
+<path d="M757 476 L744.0 468.59 L744.0 483.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M806 452 L993 452" stroke="#545454" stroke-width="2" fill="none"/>
+<path d="M806 452 L993 500" stroke="#545454" stroke-width="2" fill="none"/>
+<circle cx="806" cy="452" r="15" fill="#828282"/>
+<circle cx="993" cy="452" r="15" fill="#828282"/>
+<path d="M806 500 L993 452" stroke="#545454" stroke-width="2" fill="none"/>
+<path d="M806 500 L993 500" stroke="#545454" stroke-width="2" fill="none"/>
+<circle cx="806" cy="500" r="15" fill="#828282"/>
+<circle cx="993" cy="500" r="15" fill="#828282"/>
+<path d="M1049 476 L1084 476" stroke="black" stroke-width="3" fill="none"/>
+<path d="M1097 476 L1084.0 468.59 L1084.0 483.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="1174" y="486.88" font-size="34" fill="#242424">f<tspan dy="7" font-size="70%">N</tspan><tspan dy="-7">&#8203;</tspan></text>
+<circle cx="93" cy="375" r="4" fill="#242424"/>
+<circle cx="93" cy="391" r="4" fill="#242424"/>
+<circle cx="93" cy="407" r="4" fill="#242424"/>
+<circle cx="321" cy="375" r="4" fill="#242424"/>
+<circle cx="321" cy="391" r="4" fill="#242424"/>
+<circle cx="321" cy="407" r="4" fill="#242424"/>
+<circle cx="369" cy="375" r="4" fill="#242424"/>
+<circle cx="369" cy="391" r="4" fill="#242424"/>
+<circle cx="369" cy="407" r="4" fill="#242424"/>
+<circle cx="589" cy="375" r="4" fill="#242424"/>
+<circle cx="589" cy="391" r="4" fill="#242424"/>
+<circle cx="589" cy="407" r="4" fill="#242424"/>
+<circle cx="637" cy="375" r="4" fill="#242424"/>
+<circle cx="637" cy="391" r="4" fill="#242424"/>
+<circle cx="637" cy="407" r="4" fill="#242424"/>
+<circle cx="900" cy="375" r="4" fill="#242424"/>
+<circle cx="900" cy="391" r="4" fill="#242424"/>
+<circle cx="900" cy="407" r="4" fill="#242424"/>
+<circle cx="1174" cy="375" r="4" fill="#242424"/>
+<circle cx="1174" cy="391" r="4" fill="#242424"/>
+<circle cx="1174" cy="407" r="4" fill="#242424"/>
+<path d="M1250 308 L1310 308" stroke="black" stroke-width="3" fill="none"/>
+<path d="M1323 308 L1310.0 300.59 L1310.0 315.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="1434" y="150.46" font-size="28" fill="#304C67">First-order</text>
+<text x="1434" y="186.86" font-size="28" fill="#304C67">heat balance</text>
+<text x="1434" y="254.28" font-size="29" fill="#242424">f<tspan dy="7" font-size="70%">k+1</tspan><tspan dy="-7">&#8203;</tspan> − f<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan></text>
+<path d="M1434 279 L1434 328" stroke="black" stroke-width="3" fill="none"/>
+<path d="M1434 341 L1441.41 328.0 L1426.59 328.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="1434" y="382.46" font-size="28" fill="#304C67">Discrete</text>
+<text x="1434" y="418.86" font-size="28" fill="#304C67">residual</text>
+<text x="1434" y="482.52" font-size="36" fill="#242424">r<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan></text>
+<path d="M1174 540 L1174 574 L273 574 L273 602" stroke="black" stroke-width="3" fill="none"/>
+<path d="M273 615 L280.41 602.0 L265.59 602.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M1434 541 L1434 593 L1051 593 L1051 602" stroke="black" stroke-width="3" fill="none"/>
+<path d="M1051 615 L1058.41 602.0 L1043.59 602.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="35" y="617" width="476" height="126" rx="16" fill="white" stroke="#EFAB77" stroke-width="3" stroke-dasharray="none"/>
+<text x="273" y="658.315" font-size="27" fill="black">Data and initial condition</text>
+<text x="273" y="712.28" font-size="29" fill="#242424">e<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan> = f<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan> − y<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan>,    e<tspan dy="7" font-size="70%">0</tspan><tspan dy="-7">&#8203;</tspan> = f<tspan dy="7" font-size="70%">0</tspan><tspan dy="-7">&#8203;</tspan> − T<tspan dy="7" font-size="70%">0</tspan><tspan dy="-7">&#8203;</tspan></text>
+<rect x="547" y="617" width="1016" height="126" rx="16" fill="white" stroke="#8497AE" stroke-width="3" stroke-dasharray="none"/>
+<text x="1055" y="658.315" font-size="27" fill="black">Passive heat transfer over equal time steps</text>
+<text x="1055" y="712.6" font-size="30" fill="#242424">r<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan> = f<tspan dy="7" font-size="70%">k+1</tspan><tspan dy="-7">&#8203;</tspan> − f<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan> − α (u<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan> − f<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan>),  0 ≤ k &lt; N</text>
+<path d="M273 744 L273 779" stroke="black" stroke-width="3" fill="none"/>
+<path d="M273 792 L280.41 779.0 L265.59 779.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M1055 744 L1055 779" stroke="black" stroke-width="3" fill="none"/>
+<path d="M1055 792 L1062.41 779.0 L1047.59 779.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="35" y="794" width="1087" height="85" rx="8" fill="#FBE7DF" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="578" y="846.24" font-size="32" fill="#242424">Loss = mean(e<tspan dy="7" font-size="70%">1</tspan><tspan dy="-7">&#8203;</tspan>², …, e<tspan dy="7" font-size="70%">N</tspan><tspan dy="-7">&#8203;</tspan>²) + e<tspan dy="7" font-size="70%">0</tspan><tspan dy="-7">&#8203;</tspan>² + λ mean(r<tspan dy="7" font-size="70%">0</tspan><tspan dy="-7">&#8203;</tspan>², …, r<tspan dy="7" font-size="70%">N−1</tspan><tspan dy="-7">&#8203;</tspan>²)</text>
+<path d="M1123 836 L1181 836" stroke="black" stroke-width="3" fill="none"/>
+<path d="M1194 836 L1181.0 828.59 L1181.0 843.41 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="1196" y="795" width="367" height="83" rx="12" fill="#C3DBF1" stroke="#6D879E" stroke-width="2" stroke-dasharray="none"/>
+<text x="1379" y="845.315" font-size="27" fill="black">Update model weights</text>
+<text x="800" y="936" font-size="25" fill="#242424">x<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan> = (u<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan>, T<tspan dy="7" font-size="70%">0</tspan><tspan dy="-7">&#8203;</tspan>)     •     u<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan> is outdoor temperature, T<tspan dy="7" font-size="70%">0</tspan><tspan dy="-7">&#8203;</tspan> is initial indoor temperature, and y<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan> is measured indoor temperature.</text>
+<text x="800" y="992" font-size="25" fill="#242424">The network estimates indoor temperature f<tspan dy="7" font-size="70%">k</tspan><tspan dy="-7">&#8203;</tspan>. The heat transfer factor 0 &lt; α &lt; 1 is fixed, and λ &gt; 0 weights the residual loss.</text>
+</g></svg>

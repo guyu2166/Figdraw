@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1040" viewBox="0 0 1520 1040">
+<title>温度传感器标定与性能验证</title>
+<g font-family="'Times New Roman',SimSun" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="0" y="0" width="1520" height="1040" rx="0" fill="white" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="14" y="15" width="99" height="1008" rx="15" fill="#073B79" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="63" y="173.13" font-size="42" fill="white">温</text>
+<text x="63" y="238.65" font-size="42" fill="white">度</text>
+<text x="63" y="304.17" font-size="42" fill="white">传</text>
+<text x="63" y="369.69" font-size="42" fill="white">感</text>
+<text x="63" y="435.21" font-size="42" fill="white">器</text>
+<text x="63" y="500.73" font-size="42" fill="white">标</text>
+<text x="63" y="566.25" font-size="42" fill="white">定</text>
+<text x="63" y="631.77" font-size="42" fill="white">与</text>
+<text x="63" y="697.29" font-size="42" fill="white">性</text>
+<text x="63" y="762.81" font-size="42" fill="white">能</text>
+<text x="63" y="828.33" font-size="42" fill="white">验</text>
+<text x="63" y="893.85" font-size="42" fill="white">证</text>
+<rect x="130" y="15" width="80" height="392" rx="12" fill="#09549E" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="170" y="83.785" font-size="33" fill="white">试</text>
+<text x="170" y="129.985" font-size="33" fill="white">验</text>
+<text x="170" y="176.185" font-size="33" fill="white">与</text>
+<text x="170" y="222.385" font-size="33" fill="white">数</text>
+<text x="170" y="268.585" font-size="33" fill="white">据</text>
+<text x="170" y="314.785" font-size="33" fill="white">采</text>
+<text x="170" y="360.985" font-size="33" fill="white">集</text>
+<rect x="228" y="15" width="1103" height="392" rx="14" fill="white" stroke="#09549E" stroke-width="2.6" stroke-dasharray="12 7"/>
+<rect x="130" y="423" width="80" height="292" rx="12" fill="#09549E" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="170" y="511.085" font-size="33" fill="white">模</text>
+<text x="170" y="557.285" font-size="33" fill="white">型</text>
+<text x="170" y="603.485" font-size="33" fill="white">标</text>
+<text x="170" y="649.685" font-size="33" fill="white">定</text>
+<rect x="228" y="423" width="1103" height="292" rx="14" fill="white" stroke="#09549E" stroke-width="2.6" stroke-dasharray="12 7"/>
+<rect x="130" y="731" width="80" height="292" rx="12" fill="#09549E" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="170" y="819.085" font-size="33" fill="white">独</text>
+<text x="170" y="865.285" font-size="33" fill="white">立</text>
+<text x="170" y="911.485" font-size="33" fill="white">验</text>
+<text x="170" y="957.685" font-size="33" fill="white">证</text>
+<rect x="228" y="731" width="1103" height="292" rx="14" fill="white" stroke="#09549E" stroke-width="2.6" stroke-dasharray="12 7"/>
+<rect x="254" y="40" width="509" height="154" rx="9" fill="white" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="273" y="53" width="471" height="46" rx="9" fill="#073B79" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="508.5" y="86.005" font-size="29" fill="white">划分试验温度点</text>
+<g transform="translate(341 146.0) scale(0.9)">
+<path d="M-57 0 H57 M-57 -8 v16 M57 -8 v16" stroke="#073B79" stroke-width="3" fill="none"/>
+<circle cx="-45" cy="0" r="5" stroke="#073B79" stroke-width="3" fill="#073B79"/>
+<circle cx="-30" cy="0" r="5" stroke="#073B79" stroke-width="3" fill="white"/>
+<circle cx="-15" cy="0" r="5" stroke="#073B79" stroke-width="3" fill="#073B79"/>
+<circle cx="0" cy="0" r="5" stroke="#073B79" stroke-width="3" fill="white"/>
+<circle cx="15" cy="0" r="5" stroke="#073B79" stroke-width="3" fill="#073B79"/>
+<circle cx="30" cy="0" r="5" stroke="#073B79" stroke-width="3" fill="white"/>
+<circle cx="45" cy="0" r="5" stroke="#073B79" stroke-width="3" fill="#073B79"/>
+<path d="M-45 -21 H45 M-45 21 H45" stroke="#073B79" stroke-width="2" fill="none"/>
+</g>
+<text x="578.5" y="138.985" font-size="23" fill="black">按工作温区选取标定点</text>
+<text x="578.5" y="168.885" font-size="23" fill="black">另设独立验证点</text>
+<rect x="795" y="40" width="510" height="154" rx="9" fill="white" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="814" y="53" width="472" height="46" rx="9" fill="#073B79" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1050.0" y="86.005" font-size="29" fill="white">布置测温设备</text>
+<g transform="translate(882 146.0) scale(0.9)">
+<path d="M-53 -9 V38 H53 V-9" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+<path d="M-53 -9 h106 M-42 5 h84 M-42 20 h84" stroke="#073B79" stroke-width="2" fill="none"/>
+<rect x="-30" y="-41" width="14" height="69" rx="6" fill="white" stroke="#073B79" stroke-width="3" stroke-dasharray="none"/>
+<path d="M-23 -30 V20" stroke="#073B79" stroke-width="4" fill="none"/>
+<rect x="16" y="-41" width="14" height="69" rx="6" fill="white" stroke="#073B79" stroke-width="3" stroke-dasharray="none"/>
+<path d="M23 -30 V20" stroke="#073B79" stroke-width="4" fill="none"/>
+</g>
+<text x="1120.0" y="138.985" font-size="23" fill="black">将传感器与标准温度计</text>
+<text x="1120.0" y="168.885" font-size="23" fill="black">置于同一恒温槽内</text>
+<rect x="403" y="244" width="752" height="140" rx="9" fill="white" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="422" y="257" width="714" height="46" rx="9" fill="#073B79" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="779.0" y="290.005" font-size="29" fill="white">同步采集数据</text>
+<g transform="translate(490 343.0) scale(0.8)">
+<rect x="-55" y="-37" width="110" height="74" rx="4" fill="#DDEBFA" stroke="#073B79" stroke-width="3" stroke-dasharray="none"/>
+<rect x="-54" y="-36" width="108" height="17" rx="0" fill="#09549E" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<path d="M-21 -37 V37 M20 -37 V37 M-55 -19 H55 M-55 0 H55 M-55 19 H55" stroke="#073B79" stroke-width="2" fill="none"/>
+</g>
+<text x="849.0" y="335.985" font-size="23" fill="black">温度稳定后记录参考温度与输出电压</text>
+<text x="849.0" y="365.885" font-size="23" fill="black">各温度点重复采集并分组保存</text>
+<path d="M508 194 L508 217 L738 217 L738 226" stroke="#09549E" stroke-width="7" fill="none"/>
+<path d="M738 244 L748.26 226.0 L727.74 226.0 Z" stroke="#09549E" stroke-width="1" fill="#09549E"/>
+<path d="M1050 194 L1050 217 L820 217 L820 226" stroke="#09549E" stroke-width="7" fill="none"/>
+<path d="M820 244 L830.26 226.0 L809.74 226.0 Z" stroke="#09549E" stroke-width="1" fill="#09549E"/>
+<rect x="251" y="445" width="325" height="248" rx="9" fill="white" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="270" y="458" width="287" height="46" rx="9" fill="#073B79" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="413.5" y="491.005" font-size="29" fill="white">拟合标定曲线</text>
+<g transform="translate(413.5 559) scale(1)">
+<path d="M-56 -39 V35 H57" stroke="#073B79" stroke-width="3" fill="none"/>
+<path d="M-52 30 L52 -35" stroke="#073B79" stroke-width="3" fill="none"/>
+<circle cx="-44" cy="19" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+<circle cx="-21" cy="15" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+<circle cx="5" cy="-13" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+<circle cx="22" cy="-13" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+<circle cx="44" cy="-30" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+</g>
+<text x="413.5" y="638.985" font-size="23" fill="black">用标定点数据</text>
+<text x="413.5" y="668.885" font-size="23" fill="black">拟合温度与电压的关系</text>
+<path d="M576 569 L595 569" stroke="#09549E" stroke-width="13" fill="none"/>
+<path d="M617 569 L595.0 556.46 L595.0 581.54 Z" stroke="#09549E" stroke-width="1" fill="#09549E"/>
+<rect x="617" y="445" width="325" height="248" rx="9" fill="white" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="636" y="458" width="287" height="46" rx="9" fill="#073B79" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="779.5" y="491.005" font-size="29" fill="white">检查拟合残差</text>
+<g transform="translate(779.5 559) scale(1)">
+<path d="M-56 -39 V35 H57" stroke="#073B79" stroke-width="3" fill="none"/>
+<path d="M-56 -2 H55" stroke="#073B79" stroke-width="2" fill="none"/>
+<circle cx="-44" cy="7" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+<circle cx="-21" cy="-13" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+<circle cx="5" cy="11" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+<circle cx="22" cy="-15" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+<circle cx="44" cy="-6" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+</g>
+<text x="779.5" y="638.985" font-size="23" fill="black">检查不同温度下</text>
+<text x="779.5" y="668.885" font-size="23" fill="black">残差的大小和分布</text>
+<path d="M942 569 L961 569" stroke="#09549E" stroke-width="13" fill="none"/>
+<path d="M983 569 L961.0 556.46 L961.0 581.54 Z" stroke="#09549E" stroke-width="1" fill="#09549E"/>
+<rect x="983" y="445" width="325" height="248" rx="9" fill="white" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="1002" y="458" width="287" height="46" rx="9" fill="#073B79" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1145.5" y="491.005" font-size="29" fill="white">确定换算公式</text>
+<g transform="translate(1145.5 559) scale(1)">
+<rect x="-60" y="-30" width="120" height="60" rx="5" fill="#DDEBFA" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<text x="0" y="7.935" font-size="23" fill="#073B79">T = aU + b</text>
+</g>
+<text x="1145.5" y="638.985" font-size="23" fill="black">以电压 U 换算温度 T</text>
+<text x="1145.5" y="668.885" font-size="23" fill="black">保存系数 a 和 b</text>
+<rect x="251" y="753" width="325" height="248" rx="9" fill="white" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="270" y="766" width="287" height="46" rx="9" fill="#073B79" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="413.5" y="799.005" font-size="29" fill="white">换算验证点温度</text>
+<g transform="translate(413.5 867) scale(1)">
+<circle cx="0" cy="0" r="35" stroke="#073B79" stroke-width="3" fill="white"/>
+<circle cx="0" cy="0" r="23" stroke="#073B79" stroke-width="3" fill="white"/>
+<circle cx="0" cy="0" r="10" stroke="#073B79" stroke-width="3" fill="#073B79"/>
+<path d="M-46 0 H-16 M16 0 H46 M0 -46 V-16 M0 16 V46" stroke="#073B79" stroke-width="3" fill="none"/>
+</g>
+<text x="413.5" y="946.985" font-size="23" fill="black">将验证点输出电压</text>
+<text x="413.5" y="976.885" font-size="23" fill="black">代入换算公式</text>
+<path d="M576 877 L595 877" stroke="#09549E" stroke-width="13" fill="none"/>
+<path d="M617 877 L595.0 864.46 L595.0 889.54 Z" stroke="#09549E" stroke-width="1" fill="#09549E"/>
+<rect x="617" y="753" width="325" height="248" rx="9" fill="white" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="636" y="766" width="287" height="46" rx="9" fill="#073B79" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="779.5" y="799.005" font-size="29" fill="white">计算测温误差</text>
+<g transform="translate(779.5 867) scale(1)">
+<path d="M-50 34 H50" stroke="#073B79" stroke-width="3" fill="none"/>
+<rect x="-42" y="-9" width="15" height="43" rx="0" fill="#09549E" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="-19" y="-31" width="15" height="65" rx="0" fill="#DDEBFA" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="4" y="7" width="15" height="27" rx="0" fill="#09549E" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="27" y="-16" width="15" height="50" rx="0" fill="#DDEBFA" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+</g>
+<text x="779.5" y="946.985" font-size="23" fill="black">逐次计算换算温度</text>
+<text x="779.5" y="976.885" font-size="23" fill="black">与参考温度之差</text>
+<path d="M942 877 L961 877" stroke="#09549E" stroke-width="13" fill="none"/>
+<path d="M983 877 L961.0 864.46 L961.0 889.54 Z" stroke="#09549E" stroke-width="1" fill="#09549E"/>
+<rect x="983" y="753" width="325" height="248" rx="9" fill="white" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="1002" y="766" width="287" height="46" rx="9" fill="#073B79" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1145.5" y="799.005" font-size="29" fill="white">评定测温性能</text>
+<g transform="translate(1145.5 867) scale(1)">
+<path d="M-56 -39 V35 H57" stroke="#073B79" stroke-width="3" fill="none"/>
+<path d="M-56 -28 H55 M-56 23 H55" stroke="#073B79" stroke-width="2" fill="none"/>
+<circle cx="-44" cy="11" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+<circle cx="-21" cy="-7" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+<circle cx="5" cy="6" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+<circle cx="22" cy="-17" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+<circle cx="44" cy="-6" r="4" stroke="#073B79" stroke-width="3" fill="#DDEBFA"/>
+</g>
+<text x="1145.5" y="946.985" font-size="23" fill="black">比较最大绝对误差</text>
+<text x="1145.5" y="976.885" font-size="23" fill="black">与允许误差限值</text>
+<rect x="1380" y="15" width="125" height="1008" rx="15" fill="white" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<path d="M1331 519 L1353 519" stroke="#09549E" stroke-width="18" fill="none"/>
+<path d="M1380 519 L1353.0 503.61 L1353.0 534.39 Z" stroke="#09549E" stroke-width="1" fill="#09549E"/>
+<g transform="translate(1442 81) scale(0.85)">
+<circle cx="0" cy="0" r="35" stroke="#073B79" stroke-width="3" fill="white"/>
+<circle cx="0" cy="0" r="23" stroke="#073B79" stroke-width="3" fill="white"/>
+<circle cx="0" cy="0" r="10" stroke="#073B79" stroke-width="3" fill="#073B79"/>
+<path d="M-46 0 H-16 M16 0 H46 M0 -46 V-16 M0 16 V46" stroke="#073B79" stroke-width="3" fill="none"/>
+</g>
+<text x="1442" y="165.14" font-size="36" fill="#073B79">试</text>
+<text x="1442" y="212.66" font-size="36" fill="#073B79">验</text>
+<text x="1442" y="260.18" font-size="36" fill="#073B79">数</text>
+<text x="1442" y="307.7" font-size="36" fill="#073B79">据</text>
+<path d="M1404 351 h77" stroke="#073B79" stroke-width="3" fill="none"/>
+<g transform="translate(1442 417) scale(0.85)">
+<path d="M-50 34 H50" stroke="#073B79" stroke-width="3" fill="none"/>
+<rect x="-42" y="-9" width="15" height="43" rx="0" fill="#09549E" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="-19" y="-31" width="15" height="65" rx="0" fill="#DDEBFA" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="4" y="7" width="15" height="27" rx="0" fill="#09549E" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<rect x="27" y="-16" width="15" height="50" rx="0" fill="#DDEBFA" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+</g>
+<text x="1442" y="501.14" font-size="36" fill="#073B79">标</text>
+<text x="1442" y="548.66" font-size="36" fill="#073B79">定</text>
+<text x="1442" y="596.18" font-size="36" fill="#073B79">模</text>
+<text x="1442" y="643.7" font-size="36" fill="#073B79">型</text>
+<path d="M1404 687 h77" stroke="#073B79" stroke-width="3" fill="none"/>
+<g transform="translate(1442 753) scale(0.85)">
+<rect x="-35" y="-40" width="70" height="80" rx="4" fill="#DDEBFA" stroke="#073B79" stroke-width="2" stroke-dasharray="none"/>
+<path d="M-23 -22 H23 M-23 -7 H23 M-18 12 L-6 24 L18 3" stroke="#073B79" stroke-width="4" fill="none"/>
+</g>
+<text x="1442" y="837.14" font-size="36" fill="#073B79">验</text>
+<text x="1442" y="884.66" font-size="36" fill="#073B79">证</text>
+<text x="1442" y="932.18" font-size="36" fill="#073B79">报</text>
+<text x="1442" y="979.7" font-size="36" fill="#073B79">告</text>
+</g></svg>

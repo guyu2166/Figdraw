@@ -1,4 +1,6 @@
 interface:
-  display_name: "Figdraw"
-  short_description: "借鉴六十五幅样图的配色、线型和版式，绘制各学科的曲线、示意图与流程图"
-  default_prompt: "请用 $figdraw 按表现形式选参考图，依据我的数据或草图绘制论文插图，核对标注并提供可复用的源文件。"
+  display_name: Figdraw
+  short_description: 根据数据、图意和版面自动选择科研曲线、示意图与流程图的画法
+  default_prompt: 请用 $figdraw 根据所给数据或草图自动选择图型与排版，用 Python 或 Origin 导出，打开成图核验后交付可编辑图和源文件。
+policy:
+  allow_implicit_invocation: true

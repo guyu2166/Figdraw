@@ -1,3 +1,5 @@
 numpy>=1.23
 matplotlib>=3.8
 fonttools>=4.38
+Pillow>=9
+PyMuPDF>=1.23

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="578" viewBox="0 0 1200 578">
+<title>Single-story base-isolated structure with a parallel inerter</title>
+<g font-family="'Times New Roman',SimSun" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="0" y="0" width="1200" height="578" rx="0" fill="white" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="365" y="20" width="470" height="395" rx="0" fill="none" stroke="#246A9F" stroke-width="2.2" stroke-dasharray="11 7"/>
+<text x="600.0" y="57.66" font-size="28" fill="#246A9F">Superstructure and base slab</text>
+<rect x="60" y="236" width="286" height="198" rx="0" fill="none" stroke="#246A9F" stroke-width="2.2" stroke-dasharray="11 7"/>
+<text x="203.0" y="273.66" font-size="28" fill="#246A9F">Isolation layer</text>
+<rect x="854" y="236" width="286" height="198" rx="0" fill="none" stroke="#246A9F" stroke-width="2.2" stroke-dasharray="11 7"/>
+<text x="997.0" y="273.66" font-size="28" fill="#246A9F">Inerter</text>
+<rect x="398" y="84" width="404" height="69" rx="0" fill="#DADADA" stroke="#181818" stroke-width="3" stroke-dasharray="none"/>
+<text x="600.0" y="127" fill="#181818" font-size="35"><tspan font-style="italic">m</tspan><tspan dy="7.7" font-style="italic" font-size="25.2">s</tspan><tspan dy="-7.7">&#8203;</tspan></text>
+<rect x="398" y="331" width="404" height="70" rx="0" fill="#C6C6C6" stroke="#181818" stroke-width="3" stroke-dasharray="none"/>
+<text x="600.0" y="374.5" fill="#181818" font-size="35"><tspan font-style="italic">m</tspan><tspan dy="7.7" font-style="italic" font-size="25.2">b</tspan><tspan dy="-7.7">&#8203;</tspan></text>
+<path d="M457 331 V272.0 M743 153 V212.0" stroke="#181818" stroke-width="3" fill="none"/>
+<path d="M457 212.0 v60 M743 212.0 v60" stroke="#181818" stroke-width="2.8" fill="none"/>
+<path d="M457 212.0 H550.0 L556.0 196.0 L564.0 228.0 L572.0 196.0 L580.0 228.0 L588.0 196.0 L596.0 228.0 L604.0 196.0 L612.0 228.0 L620.0 196.0 L628.0 228.0 L636.0 196.0 L644.0 228.0 L650.0 212.0 H743" stroke="#181818" stroke-width="2.8" fill="none"/>
+<text x="493" y="201.1" fill="#181818" font-size="27"><tspan font-style="italic">k</tspan><tspan dy="5.94" font-style="italic" font-size="19.44">s</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<path d="M457 272.0 H567.0 M629.0 256.0 H567.0 V288.0 H629.0" stroke="#181818" stroke-width="2.8" fill="none"/>
+<path d="M596.0 259.0 v26 M596.0 272.0 H743" stroke="#181818" stroke-width="3.5" fill="none"/>
+<text x="493" y="261.1" fill="#181818" font-size="27"><tspan font-style="italic">c</tspan><tspan dy="5.94" font-style="italic" font-size="19.44">s</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<path d="M850 120 L928 120" stroke="#246A9F" stroke-width="3.1" fill="none"/>
+<path d="M942 120 L928.0 112.02 L928.0 127.98 Z" stroke="#246A9F" stroke-width="1" fill="#246A9F"/>
+<text x="896" y="103" fill="#246A9F" font-size="30"><tspan font-style="italic">u</tspan><tspan dy="6.6" font-style="italic" font-size="21.6">s</tspan><tspan dy="-6.6">&#8203;</tspan></text>
+<path d="M642 315 L720 315" stroke="#246A9F" stroke-width="3.1" fill="none"/>
+<path d="M734 315 L720.0 307.02 L720.0 322.98 Z" stroke="#246A9F" stroke-width="1" fill="#246A9F"/>
+<text x="688" y="298" fill="#246A9F" font-size="30"><tspan font-style="italic">u</tspan><tspan dy="6.6" font-style="italic" font-size="21.6">b</tspan><tspan dy="-6.6">&#8203;</tspan></text>
+<path d="M35 277 V451 H1165 V277" stroke="#181818" stroke-width="4" fill="none"/>
+<circle cx="470" cy="426" r="25" fill="white" stroke="#181818" stroke-width="3"/>
+<circle cx="730" cy="426" r="25" fill="white" stroke="#181818" stroke-width="3"/>
+<path d="M92 324 v60 M314 324 v60" stroke="#181818" stroke-width="2.8" fill="none"/>
+<path d="M92 324 H153.0 L159.0 308 L167.0 340 L175.0 308 L183.0 340 L191.0 308 L199.0 340 L207.0 308 L215.0 340 L223.0 308 L231.0 340 L239.0 308 L247.0 340 L253.0 324 H314" stroke="#181818" stroke-width="2.8" fill="none"/>
+<text x="128" y="313.1" fill="#181818" font-size="27"><tspan font-style="italic">k</tspan><tspan dy="5.94" font-style="italic" font-size="19.44">b</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<path d="M92 384 H170.0 M232.0 368 H170.0 V400 H232.0" stroke="#181818" stroke-width="2.8" fill="none"/>
+<path d="M199.0 371 v26 M199.0 384 H314" stroke="#181818" stroke-width="3.5" fill="none"/>
+<text x="128" y="373.1" fill="#181818" font-size="27"><tspan font-style="italic">c</tspan><tspan dy="5.94" font-style="italic" font-size="19.44">b</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<path d="M35 354 H92 M314 354 H398" stroke="#181818" stroke-width="3" fill="none"/>
+<path d="M802 354 H946.5 M1020.5 354 H1165" stroke="#181818" stroke-width="2.8" fill="none"/>
+<rect x="946.5" y="334" width="74" height="40" rx="0" fill="#E5EDF3" stroke="#181818" stroke-width="2.6" stroke-dasharray="none"/>
+<path d="M947.5 369 l12 -30" stroke="#181818" stroke-width="1.4" fill="none"/>
+<path d="M947.5 339 l12 30" stroke="#181818" stroke-width="1.4" fill="none"/>
+<path d="M962.5 369 l12 -30" stroke="#181818" stroke-width="1.4" fill="none"/>
+<path d="M962.5 339 l12 30" stroke="#181818" stroke-width="1.4" fill="none"/>
+<path d="M977.5 369 l12 -30" stroke="#181818" stroke-width="1.4" fill="none"/>
+<path d="M977.5 339 l12 30" stroke="#181818" stroke-width="1.4" fill="none"/>
+<path d="M992.5 369 l12 -30" stroke="#181818" stroke-width="1.4" fill="none"/>
+<path d="M992.5 339 l12 30" stroke="#181818" stroke-width="1.4" fill="none"/>
+<path d="M1007.5 369 l12 -30" stroke="#181818" stroke-width="1.4" fill="none"/>
+<path d="M1007.5 339 l12 30" stroke="#181818" stroke-width="1.4" fill="none"/>
+<text x="984" y="315.6" fill="#181818" font-size="32"><tspan font-style="italic">b</tspan></text>
+<text x="600" y="485.97" font-size="26" fill="black">Moving ground</text>
+<path d="M887 504 L965 504" stroke="#246A9F" stroke-width="3.1" fill="none"/>
+<path d="M979 504 L965.0 496.02 L965.0 511.98 Z" stroke="#246A9F" stroke-width="1" fill="#246A9F"/>
+<text x="933" y="487" fill="#246A9F" font-size="30"><tspan font-style="italic">x</tspan><tspan dy="6.6" font-style="italic" font-size="21.6">g</tspan><tspan dy="-6.6">&#8203;</tspan></text>
+<text x="253" y="548.97" font-size="26" fill="black">Absolute displacement</text>
+<text x="440" y="549" fill="#181818" font-size="30"><tspan font-style="italic">x</tspan><tspan dy="6.6" font-style="italic" font-size="21.6">i</tspan><tspan dy="-6.6">&#8203;</tspan></text>
+<text x="710" y="548.97" font-size="26" fill="black">Relative to ground</text>
+<text x="989" y="549" fill="#181818" font-size="30"><tspan font-style="italic">u</tspan><tspan dy="6.6" font-style="italic" font-size="21.6">i</tspan><tspan dy="-6.6">&#8203;</tspan><tspan font-style="normal"> </tspan><tspan font-style="normal">=</tspan><tspan font-style="normal"> </tspan><tspan font-style="italic">x</tspan><tspan dy="6.6" font-style="italic" font-size="21.6">i</tspan><tspan dy="-6.6">&#8203;</tspan><tspan font-style="normal"> </tspan><tspan font-style="normal">−</tspan><tspan font-style="normal"> </tspan><tspan font-style="italic">x</tspan><tspan dy="6.6" font-style="italic" font-size="21.6">g</tspan><tspan dy="-6.6">&#8203;</tspan></text>
+</g></svg>

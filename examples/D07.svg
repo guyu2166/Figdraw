@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="424" viewBox="0 0 1740 424">
+<title>传感器温度换算方案对比</title>
+<g font-family="'Times New Roman',SimSun" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="0" y="0" width="1740" height="424" rx="0" fill="white" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="268" y="46" width="256" height="332" rx="15" fill="white" stroke="#316A9C" stroke-width="3" stroke-dasharray="9 5"/>
+<rect x="604" y="46" width="268" height="332" rx="15" fill="white" stroke="#316A9C" stroke-width="3" stroke-dasharray="9 5"/>
+<rect x="952" y="46" width="282" height="332" rx="15" fill="white" stroke="#316A9C" stroke-width="3" stroke-dasharray="9 5"/>
+<rect x="1314" y="16" width="410" height="392" rx="15" fill="white" stroke="#316A9C" stroke-width="3" stroke-dasharray="9 5"/>
+<rect x="10" y="150" width="211" height="124" rx="17" fill="#10377F" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="115.5" y="202.545" font-size="31" fill="white">温度传感器</text>
+<text x="115.5" y="242.845" font-size="31" fill="white">标定需求</text>
+<rect x="284" y="62" width="224" height="88" rx="17" fill="#10377F" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="396.0" y="116.695" font-size="31" fill="white">工作温区</text>
+<rect x="284" y="168" width="224" height="88" rx="17" fill="#10377F" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="396.0" y="222.695" font-size="31" fill="white">允许误差</text>
+<rect x="284" y="274" width="224" height="88" rx="17" fill="#10377F" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="396.0" y="328.695" font-size="31" fill="white">重复次数</text>
+<rect x="620" y="62" width="236" height="88" rx="17" fill="#10377F" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="738.0" y="116.695" font-size="31" fill="white">线性拟合</text>
+<rect x="620" y="168" width="236" height="88" rx="17" fill="#10377F" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="738.0" y="222.695" font-size="31" fill="white">残差分析</text>
+<text x="738.0" y="308.07" font-size="26" fill="black">检查残差随温度</text>
+<text x="738.0" y="341.87" font-size="26" fill="black">变化的趋势</text>
+<rect x="968" y="62" width="250" height="88" rx="17" fill="#10377F" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="1093.0" y="116.695" font-size="31" fill="white">全温区拟合</text>
+<rect x="968" y="168" width="250" height="88" rx="17" fill="#10377F" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="1093.0" y="222.695" font-size="31" fill="white">分段线性拟合</text>
+<text x="1093.0" y="308.07" font-size="26" fill="black">对同一组标定数据</text>
+<text x="1093.0" y="341.87" font-size="26" fill="black">分别拟合两种模型</text>
+<rect x="1332" y="34" width="172" height="108" rx="17" fill="#10377F" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="1418.0" y="78.545" font-size="31" fill="white">独立</text>
+<text x="1418.0" y="118.845" font-size="31" fill="white">验证</text>
+<rect x="1520" y="34" width="186" height="108" rx="17" fill="#10377F" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="1613.0" y="78.545" font-size="31" fill="white">同组</text>
+<text x="1613.0" y="118.845" font-size="31" fill="white">验证点</text>
+<rect x="1332" y="158" width="172" height="108" rx="17" fill="#10377F" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="1418.0" y="202.545" font-size="31" fill="white">误差</text>
+<text x="1418.0" y="242.845" font-size="31" fill="white">评定</text>
+<rect x="1520" y="158" width="186" height="108" rx="17" fill="#537F32" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="1613.0" y="202.545" font-size="31" fill="white">最大绝对</text>
+<text x="1613.0" y="242.845" font-size="31" fill="white">误差</text>
+<rect x="1332" y="282" width="172" height="108" rx="17" fill="#10377F" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="1418.0" y="326.545" font-size="31" fill="white">方案</text>
+<text x="1418.0" y="366.845" font-size="31" fill="white">选择</text>
+<rect x="1520" y="282" width="186" height="108" rx="17" fill="#537F32" stroke="#316A9C" stroke-width="2" stroke-dasharray="none"/>
+<text x="1613.0" y="326.545" font-size="31" fill="white">误差限值</text>
+<text x="1613.0" y="366.845" font-size="31" fill="white">与复杂度</text>
+<path d="M221 212 L245 212" stroke="#10377F" stroke-width="22" fill="none"/>
+<path d="M278 212 L245.0 193.19 L245.0 230.81 Z" stroke="#10377F" stroke-width="1" fill="#10377F"/>
+<path d="M529 212 L582 212" stroke="#10377F" stroke-width="22" fill="none"/>
+<path d="M615 212 L582.0 193.19 L582.0 230.81 Z" stroke="#10377F" stroke-width="1" fill="#10377F"/>
+<path d="M877 212 L930 212" stroke="#10377F" stroke-width="22" fill="none"/>
+<path d="M963 212 L930.0 193.19 L930.0 230.81 Z" stroke="#10377F" stroke-width="1" fill="#10377F"/>
+<path d="M1239 212 L1292 212" stroke="#10377F" stroke-width="22" fill="none"/>
+<path d="M1325 212 L1292.0 193.19 L1292.0 230.81 Z" stroke="#10377F" stroke-width="1" fill="#10377F"/>
+</g></svg>

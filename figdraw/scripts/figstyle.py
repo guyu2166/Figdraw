@@ -182,7 +182,15 @@ def export(fig,stem,formats=("pdf","svg","png"),dpi=600):
         raise RuntimeError("Call configure() before making the figure.")
     if _layout_preview:
         formats=("svg",)
-    fig.canvas.draw()
+    elif isinstance(formats, str):
+        formats=(formats,)
+    formats=tuple(formats)
+    if not formats:
+        raise ValueError("Select at least one output format.")
+    from layout_check import inspect_layout
+    layout_issues=inspect_layout(fig)
+    for issue in layout_issues:
+        warnings.warn("Review layout: "+issue)
     if not _layout_preview:
         for obj in fig.findobj(Text):
             if not obj.get_visible() or not obj.get_text().strip():
@@ -235,6 +243,24 @@ def export(fig,stem,formats=("pdf","svg","png"),dpi=600):
         finally:
             for obj,previous in saved:
                 obj.set_path_effects(previous)
+    if not _layout_preview:
+        from export_check import main as read_back
+        review=stem.parent/(stem.name+"-review")
+        files=[str(stem)+"."+ext for ext in formats
+               if ext.lower() in ("pdf","svg","png","tif","tiff")]
+        if len(files)!=len(formats):
+            warnings.warn("Unsupported format for automatic checks. Inspect each export manually.")
+        if files:
+            code=read_back(["--engine","Python","--out",str(review),
+                            "--width-mm",str(fig.get_figwidth()*25.4),
+                            "--dpi",str(dpi),"--",*files])
+            report=review/"report.json"
+            info=json.loads(report.read_text(encoding="utf-8"))
+            info["layout_warnings"]=layout_issues
+            report.write_text(json.dumps(info,ensure_ascii=False,indent=2),encoding="utf-8")
+            if code:
+                raise RuntimeError(f"Recheck exported files and rerender. See {report}")
+            print("Open each exported figure at final size and compare with the source.")
 
 def spectrum(ax,f,series,style="spectrum",ylabel="Spectral acceleration / (m/s²)"):
     """Use only with a frequency axis in Hz and the provided y unit."""
@@ -282,13 +308,10 @@ def history_grid(columns, rows, data, baseline="BIS", style="history", ylabel="A
             ax.margins(x=0)
             ax.xaxis.set_major_locator(MaxNLocator(4))
             ax.yaxis.set_major_locator(MaxNLocator(4,symmetric=symmetric))
-            cap_pad=mpl.rcParams["xtick.major.pad"]+mpl.rcParams["axes.labelpad"]+5
-            cap_pad+=1.22*(ax.xaxis.label.get_fontsize()+ax.get_xticklabels()[0].get_fontsize())
-            ax.annotate(f"({chr(97+i*len(columns)+j)}) {col}",xy=(.5,0),
-                        xycoords="axes fraction",xytext=(0,-cap_pad),textcoords="offset points",
-                        ha="center",va="top",fontsize=8.8,annotation_clip=False)
             legend(ax,loc or ("upper right" if symmetric else "best"),box=False,fontsize=6.9,borderaxespad=.18,
                    borderpad=.04,handlelength=2.5)
+    from distributions import panel_labels
+    panel_labels(fig, axs, list(columns)*len(rows), fontsize=8.8)
     if not symmetric:
         return fig,axs
     for j in range(len(columns)):
@@ -298,11 +321,92 @@ def history_grid(columns, rows, data, baseline="BIS", style="history", ylabel="A
         ax.set_ylim(-bound,bound)
     return fig,axs
 
+def energy_history(ax, t, series, *, fill="auto", xlabel="Time / s",
+                   ylabel="Normalized energy", loc="upper left", lw=1.12):
+    """Plot 1–3 independent histories in mapping order, without normalization.
+
+    Pass normalized values or override ylabel. NaNs and masked samples leave
+    gaps. Automatic fills require nonnegative, top-to-bottom ordered traces.
+    All fills stop wherever any record is missing. Use fill=False for lines.
+    """
+    if fill not in ("auto", False, "none"):
+        raise ValueError("Use fill='auto' or fill=False.")
+    if not hasattr(series, "items") or not 1 <= len(series) <= 3:
+        raise ValueError("Pass a mapping of one to three labels to histories.")
+    if ax.get_xscale() != "linear" or ax.get_yscale() != "linear":
+        raise ValueError("Energy histories require linear axes.")
+    t = np.ma.asarray(t, dtype=float).filled(np.nan)
+    if (t.ndim != 1 or np.isinf(t).any() or np.isfinite(t).sum() < 2
+            or np.any(np.diff(t[np.isfinite(t)]) <= 0)):
+        raise ValueError("Provide increasing time with at least two finite samples.")
+    data = []
+    for name, values in series.items():
+        y = np.ma.asarray(values, dtype=float).filled(np.nan)
+        if y.shape != t.shape or np.isinf(y).any() or not (np.isfinite(t) & np.isfinite(y)).any():
+            raise ValueError(f"Invalid or missing history for {name}.")
+        data.append(y)
+    complete = np.isfinite(t) & np.all(np.isfinite(data), axis=0)
+    ordered = all(not np.any(a < b) for i, a in enumerate(data) for b in data[i+1:])
+    nonnegative = not np.any(np.asarray(data) < 0)
+    axes(ax, "plain")
+    lo, hi = np.nanmin(t), np.nanmax(t)
+    if fill == "auto" and ordered and nonnegative and np.any(complete[:-1] & complete[1:]):
+        def area(y, color, z):
+            return ax.fill_between(t, 0, y, where=complete, facecolor=color,
+                                   edgecolor="none", linewidth=0, zorder=z)
+        area(data[0], "#E8E8E8", .1)
+        if len(data) >= 2 and (peak := np.max(data[1][complete])) > 0:
+            # Clip vector strips to the second trace, preserving separate runs.
+            clip = area(data[1], "none", .2)
+            path = mpl.path.Path.make_compound_path(*clip.get_paths())
+            blue = get("energy_history", 1)["color"]
+            cmap = mpl.colors.LinearSegmentedColormap.from_list("energy", ["white", blue])
+            mesh = ax.pcolormesh([lo, hi], np.linspace(0, peak, 129),
+                                 np.linspace(0, .62, 128)[:, None], cmap=cmap,
+                                 vmin=0, vmax=1, shading="flat", edgecolors="face",
+                                 linewidth=.25, zorder=.2)
+            mesh.set_clip_path(path, ax.transData)
+        if len(data) == 3:
+            area(data[2], "white", .3)
+    for i, (name, y) in enumerate(zip(series, data)):
+        line(ax, t, y, "energy_history", i, label=name, dense=True, lw=lw)
+    ax.set(xlabel=xlabel, ylabel=ylabel, xlim=(lo, hi))
+    if nonnegative:
+        ax.set_ylim(bottom=0)
+    if loc is not None:
+        legend(ax, loc, box=False)
+    return ax
+
+
+def energy_demo(folder):
+    """Generate an editable layout example with synthetic pulse histories."""
+    configure(layout_preview=True)
+    fig, ax = plt.subplots(figsize=(112*MM, 73*MM), layout="constrained")
+    t = np.linspace(0, 30, 1201)
+    def pulse(center, width):
+        return np.exp(-((t-center)/width)**2)
+    rate = .7*pulse(6, 1.25) + 2*pulse(14, 2.4) + .85*pulse(21, 1.8) + .42*pulse(25, .9)
+    def trace(weight):
+        return np.cumsum(rate*weight)
+    total = trace(1+.68*np.sin(6*t))
+    structure = trace(.57*(1+.68*np.sin(6*t))*(1+.19*np.cos(t)))
+    inerter = trace(.26*(1+.68*np.sin(6*t))*(1-.35*np.cos(t)))
+    energy_history(ax, t, {"Input energy": total/total[-1],
+                           "Structural dissipation": structure/total[-1],
+                           "Inerter dissipation": inerter/total[-1]})
+    ax.set(ylim=(0, 1.08), yticks=np.linspace(0, 1, 6))
+    fig.supxlabel("Synthetic data for illustration only", fontsize=8)
+    export(fig, Path(folder)/"energy-demo", formats=("svg",))
+    plt.close(fig)
+
+
 def demo(folder):
     """Illustrate appearance with explicitly synthetic traces and ordinates only."""
+    from distributions import panel_labels
     folder=Path(folder)
+    energy_demo(folder)
     configure(layout_preview=True)
-    fig,axs=plt.subplots(2,2,figsize=(180*MM,126*MM),layout="constrained")
+    fig,axs=plt.subplots(2,2,figsize=(180*MM,138*MM),layout="constrained")
     fig.get_layout_engine().set(w_pad=.075,h_pad=.05,wspace=.03,hspace=.06)
     x=np.arange(1,14)
     ax=axes(axs[0,0])
@@ -341,6 +445,7 @@ def demo(folder):
     axes(ax,"validation")
     ax.set(xlabel="Time / s",ylabel="Normalized force",xlim=(0,5),ylim=(-1.45,1.8))
     legend(ax,"upper right",box=False,cols=2)
+    panel_labels(fig,axs,['Stiffness', 'Hysteresis', 'Frequency response', 'Time history'])
     fig.supxlabel("Illustrative data only",fontsize=8)
     export(fig,folder/"style-demo",dpi=300)
     plt.close(fig)
@@ -367,6 +472,7 @@ def demo(folder):
             "Time / s","Temperature / °C",palette="validation",kind="validation",
             mapping={"Model A":0,"Model B":1},loc="lower right",box=False)
     axs[1].set(xlim=(0,120),ylim=(20,70))
+    panel_labels(fig,axs,['Convergence', 'Temperature'])
     fig.supxlabel("Illustrative data only",fontsize=8)
     export(fig,folder/"transfer-demo",formats=("svg","png"),dpi=220)
     plt.close(fig)
@@ -395,6 +501,7 @@ def demo(folder):
     for a in axs:
         threshold(a,1.,lw=.72,zorder=1)
     legend(right,"lower right")
+    panel_labels(fig,axs,['Loading stages', 'Input ratios'])
     fig.supxlabel("Illustrative data only",fontsize=8)
     export(fig,folder/"threshold-demo")
     plt.close(fig)

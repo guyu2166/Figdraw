@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1690" height="886" viewBox="0 0 1690 886">
+<title>Indoor temperature forecast from two time series and room features</title>
+<g font-family="'Times New Roman',SimSun" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="0" y="0" width="1690" height="886" rx="0" fill="white" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="14" y="16" width="681" height="355" rx="24" fill="#EEEEDB" stroke="#333333" stroke-width="2.5" stroke-dasharray="16 9"/>
+<rect x="995" y="16" width="681" height="355" rx="24" fill="#EEEEDB" stroke="#333333" stroke-width="2.5" stroke-dasharray="16 9"/>
+<rect x="14" y="397" width="681" height="351" rx="24" fill="#F9F5EC" stroke="#333333" stroke-width="2.5" stroke-dasharray="16 9"/>
+<rect x="995" y="397" width="681" height="351" rx="24" fill="#F2F6FB" stroke="#333333" stroke-width="2.5" stroke-dasharray="16 9"/>
+<rect x="720" y="16" width="250" height="732" rx="24" fill="#FFF5DE" stroke="#333333" stroke-width="2.5" stroke-dasharray="16 9"/>
+<text x="276" y="62.005" font-size="29" fill="#702D88">Indoor temperature</text>
+<text x="580" y="62.35" font-size="30" fill="#B3342B">Encoder</text>
+<path d="M45.0 71.5 l66 -30 v275 l-66 30 Z" stroke="#716966" stroke-width="1.5" fill="white"/>
+<g transform="translate(78 194) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black"></text>
+</g>
+<path d="M64.68 306.00 L67.20 303.64 L69.39 301.28 L70.96 298.93 L71.75 296.57 L71.78 294.21 L71.23 291.85 L70.41 289.49 L69.71 287.14 L69.48 284.78 L70.00 282.42 L71.37 280.06 L73.54 277.71 L76.27 275.35 L79.23 272.99 L82.02 270.63 L84.29 268.27 L85.78 265.92 L86.42 263.56 L86.29 261.20 L85.63 258.84 L84.81 256.48 L84.20 254.13 L84.13 251.77 L84.81 249.41 L86.28 247.05 L88.41 244.69 L90.90 242.34 L93.39 239.98 L95.50 237.62 L96.90 235.26 L97.43 232.91 L97.06 230.55 L95.97 228.19 L94.45 225.83 L92.89 223.47 L91.66 221.12 L91.04 218.76 L91.18 216.40 L92.05 214.04 L93.44 211.68 L95.04 209.33 L96.45 206.97 L97.32 204.61 L97.38 202.25 L96.54 199.89 L94.86 197.54 L92.58 195.18 L90.04 192.82 L87.64 190.46 L85.73 188.11 L84.54 185.75 L84.15 183.39 L84.44 181.03 L85.17 178.67 L85.98 176.32 L86.49 173.96 L86.37 171.60 L85.43 169.24 L83.64 166.88 L81.15 164.53 L78.25 162.17 L75.33 159.81 L72.76 157.45 L70.86 155.09 L69.79 152.74 L69.56 150.38 L70.00 148.02 L70.78 145.66 L71.54 143.31 L71.92 140.95 L71.63 138.59 L70.55 136.23 L68.72 133.87 L66.37 131.52 L63.83 129.16 L61.48 126.80 L59.70 124.44 L58.72 122.08 L58.65 119.73 L59.41 117.37 L60.76 115.01 L62.35 112.65 L63.79 110.29 L64.74 107.94 L64.99 105.58 L64.47 103.22 L63.30 100.86 L61.76 98.51 L60.21 96.15 L59.03 93.79 L58.54 91.43 L58.93 89.07 L60.21 86.72 L62.23 84.36 L64.68 82.00" stroke="#515357" stroke-width="3.3" fill="none"/>
+<g transform="translate(142 194) rotate(-90)">
+<text x="0" y="8.97" font-size="26" fill="black">(96, 1)</text>
+</g>
+<path d="M175 198 L199 198" stroke="#0085C7" stroke-width="12" fill="none"/>
+<path d="M216 198 L199.0 188.31 L199.0 207.69 Z" stroke="#0085C7" stroke-width="1" fill="#0085C7"/>
+<path d="M219.5 108.5 l73 -30 v209 l-73 30 Z" stroke="#716966" stroke-width="1.5" fill="#FFDBBC"/>
+<g transform="translate(256 198) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(48, 8)</text>
+</g>
+<path d="M299 198 L377 198" stroke="#0085C7" stroke-width="12" fill="none"/>
+<path d="M394 198 L377.0 188.31 L377.0 207.69 Z" stroke="#0085C7" stroke-width="1" fill="#0085C7"/>
+<path d="M397.5 123.0 l73 -30 v180 l-73 30 Z" stroke="#716966" stroke-width="1.5" fill="#FFDBBC"/>
+<g transform="translate(434 198) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(24, 16)</text>
+</g>
+<path d="M477 198 L555 198" stroke="#0085C7" stroke-width="12" fill="none"/>
+<path d="M572 198 L555.0 188.31 L555.0 207.69 Z" stroke="#0085C7" stroke-width="1" fill="#0085C7"/>
+<path d="M575.5 137.5 l73 -30 v151 l-73 30 Z" stroke="#716966" stroke-width="1.5" fill="#FFDBBC"/>
+<g transform="translate(612 198) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(12, 32)</text>
+</g>
+<path d="M653 198 L762 198" stroke="#718B33" stroke-width="12" fill="none"/>
+<path d="M779 198 L762.0 188.31 L762.0 207.69 Z" stroke="#718B33" stroke-width="1" fill="#718B33"/>
+<text x="347" y="351.625" font-size="25" fill="#0085C7">Temporal features</text>
+<text x="1414" y="62.005" font-size="29" fill="#702D88">Outdoor temperature</text>
+<text x="1110" y="62.35" font-size="30" fill="#B3342B">Encoder</text>
+<path d="M1579.0 41.5 l66 30 v275 l-66 -30 Z" stroke="#716966" stroke-width="1.5" fill="white"/>
+<g transform="translate(1612 194) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black"></text>
+</g>
+<path d="M1624.12 306.00 L1626.16 303.64 L1628.00 301.28 L1629.48 298.93 L1630.50 296.57 L1630.97 294.21 L1630.86 291.85 L1630.17 289.49 L1628.97 287.14 L1627.35 284.78 L1625.44 282.42 L1623.39 280.06 L1621.35 277.71 L1619.49 275.35 L1617.92 272.99 L1616.75 270.63 L1616.05 268.27 L1615.84 265.92 L1616.08 263.56 L1616.70 261.20 L1617.59 258.84 L1618.63 256.48 L1619.65 254.13 L1620.50 251.77 L1621.06 249.41 L1621.19 247.05 L1620.82 244.69 L1619.92 242.34 L1618.49 239.98 L1616.58 237.62 L1614.30 235.26 L1611.77 232.91 L1609.14 230.55 L1606.58 228.19 L1604.23 225.83 L1602.24 223.47 L1600.71 221.12 L1599.71 218.76 L1599.26 216.40 L1599.35 214.04 L1599.90 211.68 L1600.81 209.33 L1601.96 206.97 L1603.17 204.61 L1604.32 202.25 L1605.24 199.89 L1605.82 197.54 L1605.98 195.18 L1605.67 192.82 L1604.89 190.46 L1603.69 188.11 L1602.15 185.75 L1600.41 183.39 L1598.60 181.03 L1596.89 178.67 L1595.42 176.32 L1594.33 173.96 L1593.72 171.60 L1593.68 169.24 L1594.21 166.88 L1595.30 164.53 L1596.89 162.17 L1598.87 159.81 L1601.09 157.45 L1603.41 155.09 L1605.67 152.74 L1607.72 150.38 L1609.44 148.02 L1610.71 145.66 L1611.50 143.31 L1611.80 140.95 L1611.64 138.59 L1611.09 136.23 L1610.29 133.87 L1609.36 131.52 L1608.46 129.16 L1607.74 126.80 L1607.33 124.44 L1607.34 122.08 L1607.84 119.73 L1608.87 117.37 L1610.39 115.01 L1612.35 112.65 L1614.64 110.29 L1617.12 107.94 L1619.66 105.58 L1622.07 103.22 L1624.22 100.86 L1625.97 98.51 L1627.22 96.15 L1627.91 93.79 L1628.03 91.43 L1627.62 89.07 L1626.75 86.72 L1625.54 84.36 L1624.12 82.00" stroke="#122CAA" stroke-width="3.3" fill="none"/>
+<g transform="translate(1548 194) rotate(-90)">
+<text x="0" y="8.97" font-size="26" fill="black">(96, 1)</text>
+</g>
+<path d="M1515 198 L1491 198" stroke="#0085C7" stroke-width="12" fill="none"/>
+<path d="M1474 198 L1491.0 207.69 L1491.0 188.31 Z" stroke="#0085C7" stroke-width="1" fill="#0085C7"/>
+<path d="M1397.5 108.5 l73 -30 v209 l-73 30 Z" stroke="#716966" stroke-width="1.5" fill="#FFDBBC"/>
+<g transform="translate(1434 198) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(48, 8)</text>
+</g>
+<path d="M1391 198 L1313 198" stroke="#0085C7" stroke-width="12" fill="none"/>
+<path d="M1296 198 L1313.0 207.69 L1313.0 188.31 Z" stroke="#0085C7" stroke-width="1" fill="#0085C7"/>
+<path d="M1219.5 123.0 l73 -30 v180 l-73 30 Z" stroke="#716966" stroke-width="1.5" fill="#FFDBBC"/>
+<g transform="translate(1256 198) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(24, 16)</text>
+</g>
+<path d="M1213 198 L1135 198" stroke="#0085C7" stroke-width="12" fill="none"/>
+<path d="M1118 198 L1135.0 207.69 L1135.0 188.31 Z" stroke="#0085C7" stroke-width="1" fill="#0085C7"/>
+<path d="M1041.5 137.5 l73 -30 v151 l-73 30 Z" stroke="#716966" stroke-width="1.5" fill="#FFDBBC"/>
+<g transform="translate(1078 198) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(12, 32)</text>
+</g>
+<path d="M1037 198 L928 198" stroke="#718B33" stroke-width="12" fill="none"/>
+<path d="M911 198 L928.0 207.69 L928.0 188.31 Z" stroke="#718B33" stroke-width="1" fill="#718B33"/>
+<text x="1343" y="351.625" font-size="25" fill="#0085C7">Temporal features</text>
+<text x="845" y="63.66" font-size="28" fill="black">(12, 64)</text>
+<text x="845" y="719.66" font-size="28" fill="#0085C7">Fusion</text>
+<path d="M785 142 l60 -17 v129 l-60 17 Z" stroke="#736774" stroke-width="1.5" fill="#FFDBBC"/>
+<g transform="translate(0 -17)">
+<path d="M845 142 l60 -17 v129 l-60 17 Z" stroke="#736774" stroke-width="1.5" fill="#FFDBBC"/>
+</g>
+<path d="M785 523 l60 -17 v129 l-60 17 Z" stroke="#736774" stroke-width="1.5" fill="#EEEEEE"/>
+<g transform="translate(0 -17)">
+<path d="M845 523 l60 -17 v129 l-60 17 Z" stroke="#736774" stroke-width="1.5" fill="#BBA6CD"/>
+</g>
+<path d="M845 263 L845 290" stroke="#515357" stroke-width="12" fill="none"/>
+<path d="M845 307 L854.69 290.0 L835.31 290.0 Z" stroke="#515357" stroke-width="1" fill="#515357"/>
+<path d="M810.5 334.5 l69 -30 v133 l-69 30 Z" stroke="#716966" stroke-width="1.5" fill="#BBA6CD"/>
+<g transform="translate(845 386) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(12, 32)</text>
+</g>
+<path d="M845 469 L845 487" stroke="#718B33" stroke-width="12" fill="none"/>
+<path d="M845 504 L854.69 487.0 L835.31 487.0 Z" stroke="#718B33" stroke-width="1" fill="#718B33"/>
+<text x="845" y="678.315" font-size="27" fill="black">(12, 64)</text>
+<text x="343" y="442.35" font-size="30" fill="#702D88">Room features</text>
+<path d="M38.5 549.0 l63 -30 v84 l-63 30 Z" stroke="#716966" stroke-width="1.5" fill="#EEEEEE"/>
+<g transform="translate(70 576) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(4,)</text>
+</g>
+<path d="M220.5 529.0 l63 -30 v124 l-63 30 Z" stroke="#716966" stroke-width="1.5" fill="#EEEEEE"/>
+<g transform="translate(252 576) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(3, 8)</text>
+</g>
+<path d="M398.5 510.5 l63 -30 v161 l-63 30 Z" stroke="#716966" stroke-width="1.5" fill="#EEEEEE"/>
+<g transform="translate(430 576) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(6, 16)</text>
+</g>
+<path d="M580.5 491.5 l63 -30 v199 l-63 30 Z" stroke="#716966" stroke-width="1.5" fill="#EEEEEE"/>
+<g transform="translate(612 576) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(12, 32)</text>
+</g>
+<path d="M106 579 L201 579" stroke="#122CAA" stroke-width="12" fill="none"/>
+<path d="M218 579 L201.0 569.31 L201.0 588.69 Z" stroke="#122CAA" stroke-width="1" fill="#122CAA"/>
+<path d="M287 579 L378 579" stroke="#F5C449" stroke-width="12" fill="none"/>
+<path d="M395 579 L378.0 569.31 L378.0 588.69 Z" stroke="#F5C449" stroke-width="1" fill="#F5C449"/>
+<path d="M465 579 L559 579" stroke="#F5C449" stroke-width="12" fill="none"/>
+<path d="M576 579 L559.0 569.31 L559.0 588.69 Z" stroke="#F5C449" stroke-width="1" fill="#F5C449"/>
+<path d="M649 579 L762 579" stroke="#718B33" stroke-width="12" fill="none"/>
+<path d="M779 579 L762.0 569.31 L762.0 588.69 Z" stroke="#718B33" stroke-width="1" fill="#718B33"/>
+<path d="M911 579 L1013 579" stroke="#515357" stroke-width="12" fill="none"/>
+<path d="M1030 579 L1013.0 569.31 L1013.0 588.69 Z" stroke="#515357" stroke-width="1" fill="#515357"/>
+<text x="352" y="715.28" font-size="24" fill="#0085C7">Area, height, window-to-wall ratio, occupancy limit</text>
+<text x="1092" y="444.005" font-size="29" fill="#B3342B">Decoder</text>
+<text x="1434" y="444.005" font-size="29" fill="#702D88">Indoor temperature forecast</text>
+<path d="M1036.0 531.0 l66 -30 v116 l-66 30 Z" stroke="#716966" stroke-width="1.5" fill="#F8DED8"/>
+<g transform="translate(1069 574) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(768,)</text>
+</g>
+<path d="M1201.0 517.5 l66 -30 v143 l-66 30 Z" stroke="#716966" stroke-width="1.5" fill="#F8DED8"/>
+<g transform="translate(1234 574) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(64,)</text>
+</g>
+<path d="M1366.0 501.5 l66 -30 v175 l-66 30 Z" stroke="#716966" stroke-width="1.5" fill="#F8DED8"/>
+<g transform="translate(1399 574) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(12,)</text>
+</g>
+<path d="M1483.0 488.0 l66 -30 v202 l-66 30 Z" stroke="#716966" stroke-width="1.5" fill="#F8DED8"/>
+<g transform="translate(1516 574) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(12, 1)</text>
+</g>
+<path d="M1106 579 L1180 579" stroke="#122CAA" stroke-width="12" fill="none"/>
+<path d="M1197 579 L1180.0 569.31 L1180.0 588.69 Z" stroke="#122CAA" stroke-width="1" fill="#122CAA"/>
+<path d="M1271 579 L1345 579" stroke="#122CAA" stroke-width="12" fill="none"/>
+<path d="M1362 579 L1345.0 569.31 L1345.0 588.69 Z" stroke="#122CAA" stroke-width="1" fill="#122CAA"/>
+<path d="M1436 579 L1462 579" stroke="#515357" stroke-width="12" fill="none"/>
+<path d="M1479 579 L1462.0 569.31 L1462.0 588.69 Z" stroke="#515357" stroke-width="1" fill="#515357"/>
+<path d="M1553 579 L1581 579" stroke="#515357" stroke-width="12" fill="none"/>
+<path d="M1598 579 L1581.0 569.31 L1581.0 588.69 Z" stroke="#515357" stroke-width="1" fill="#515357"/>
+<path d="M1601.0 450.5 l66 -30 v275 l-66 30 Z" stroke="#716966" stroke-width="1.5" fill="white"/>
+<g transform="translate(1634 573) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black"></text>
+</g>
+<path d="M1618.98 685.00 L1623.88 664.64 L1627.66 644.27 L1629.93 623.91 L1631.82 603.55 L1634.71 583.18 L1638.72 562.82 L1642.41 542.45 L1643.92 522.09 L1642.59 501.73 L1639.48 481.36 L1636.44 461.00" stroke="#D72B28" stroke-width="3.3" fill="none"/>
+<text x="1304" y="715.625" font-size="25" fill="#0085C7">Flatten, project and reshape</text>
+<rect x="14" y="771" width="1662" height="65" rx="0" fill="#F8F8F8" stroke="#333333" stroke-width="2" stroke-dasharray="16 9"/>
+<path d="M32 804 L73 804" stroke="#0085C7" stroke-width="12" fill="none"/>
+<path d="M90 804 L73.0 794.31 L73.0 813.69 Z" stroke="#0085C7" stroke-width="1" fill="#0085C7"/>
+<text x="188" y="812.28" font-size="24" fill="black">Conv1D + pool</text>
+<path d="M329 804 L370 804" stroke="#F5C449" stroke-width="12" fill="none"/>
+<path d="M387 804 L370.0 794.31 L370.0 813.69 Z" stroke="#F5C449" stroke-width="1" fill="#F5C449"/>
+<text x="508" y="812.28" font-size="24" fill="black">Upsample + Conv1D</text>
+<path d="M671 804 L712 804" stroke="#718B33" stroke-width="12" fill="none"/>
+<path d="M729 804 L712.0 794.31 L712.0 813.69 Z" stroke="#718B33" stroke-width="1" fill="#718B33"/>
+<text x="814" y="812.28" font-size="24" fill="black">Concatenate</text>
+<path d="M948 804 L989 804" stroke="#515357" stroke-width="12" fill="none"/>
+<path d="M1006 804 L989.0 794.31 L989.0 813.69 Z" stroke="#515357" stroke-width="1" fill="#515357"/>
+<text x="1143" y="812.28" font-size="24" fill="black">Reshape or 1 × 1 conv</text>
+<path d="M1346 804 L1387 804" stroke="#122CAA" stroke-width="12" fill="none"/>
+<path d="M1404 804 L1387.0 794.31 L1387.0 813.69 Z" stroke="#122CAA" stroke-width="1" fill="#122CAA"/>
+<text x="1521" y="812.28" font-size="24" fill="black">Dense projection</text>
+<text x="845" y="870.28" font-size="24" fill="black">Shapes exclude the batch dimension. Sequence axes are time and channels. The forecast spans the next 12 steps.</text>
+</g></svg>

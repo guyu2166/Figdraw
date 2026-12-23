@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="744" viewBox="0 0 1120 744">
+<title>温度传感器试验参数组合</title>
+<g font-family="'Times New Roman',SimSun" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="0" y="0" width="1120" height="744" rx="0" fill="white" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="310.0" y="18" width="270" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="445.0" y="59.005" font-size="29" fill="black">温度传感器试验</text>
+<path d="M445.0 80 L218.0 125" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M445.0 80 L445.0 125" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M445.0 80 L672.0 125" stroke="#787878" stroke-width="1.15" fill="none"/>
+<rect x="139.0" y="125" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="218.0" y="166.005" font-size="29" fill="black">A</text>
+<rect x="366.0" y="125" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="445.0" y="166.005" font-size="29" fill="black">B</text>
+<rect x="593.0" y="125" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="672.0" y="166.005" font-size="29" fill="black">C</text>
+<rect x="890" y="120" width="211" height="72" rx="0" fill="#D9D9D9" stroke="#777777" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="995.5" y="164.97" font-size="26" fill="black">传感器编号</text>
+<path d="M218.0 187 L104.5 232" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M218.0 187 L331.5 232" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M218.0 187 L558.5 232" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M218.0 187 L785.5 232" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M445.0 187 L104.5 232" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M445.0 187 L331.5 232" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M445.0 187 L558.5 232" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M445.0 187 L785.5 232" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M672.0 187 L104.5 232" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M672.0 187 L331.5 232" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M672.0 187 L558.5 232" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M672.0 187 L785.5 232" stroke="#787878" stroke-width="1.15" fill="none"/>
+<rect x="25.5" y="232" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="104.5" y="273.005" font-size="29" fill="black">10 °C</text>
+<rect x="252.5" y="232" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="331.5" y="273.005" font-size="29" fill="black">20 °C</text>
+<rect x="479.5" y="232" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="558.5" y="273.005" font-size="29" fill="black">30 °C</text>
+<rect x="706.5" y="232" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="785.5" y="273.005" font-size="29" fill="black">40 °C</text>
+<rect x="890" y="227" width="211" height="72" rx="0" fill="#D9D9D9" stroke="#777777" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="995.5" y="271.97" font-size="26" fill="black">恒温槽设定值</text>
+<path d="M104.5 294 L331.5 339" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M104.5 294 L558.5 339" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M331.5 294 L331.5 339" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M331.5 294 L558.5 339" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M558.5 294 L331.5 339" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M558.5 294 L558.5 339" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M785.5 294 L331.5 339" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M785.5 294 L558.5 339" stroke="#787878" stroke-width="1.15" fill="none"/>
+<rect x="252.5" y="339" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="331.5" y="380.005" font-size="29" fill="black">5 Hz</text>
+<rect x="479.5" y="339" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="558.5" y="380.005" font-size="29" fill="black">10 Hz</text>
+<rect x="890" y="334" width="211" height="72" rx="0" fill="#D9D9D9" stroke="#777777" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="995.5" y="378.97" font-size="26" fill="black">采样频率</text>
+<path d="M331.5 401 L331.5 446" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M331.5 401 L558.5 446" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M558.5 401 L331.5 446" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M558.5 401 L558.5 446" stroke="#787878" stroke-width="1.15" fill="none"/>
+<rect x="252.5" y="446" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="331.5" y="487.005" font-size="29" fill="black">60 s</text>
+<rect x="479.5" y="446" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="558.5" y="487.005" font-size="29" fill="black">120 s</text>
+<rect x="890" y="441" width="211" height="72" rx="0" fill="#D9D9D9" stroke="#777777" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="995.5" y="485.97" font-size="26" fill="black">记录时长</text>
+<path d="M331.5 508 L331.5 553" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M331.5 508 L558.5 553" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M558.5 508 L331.5 553" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M558.5 508 L558.5 553" stroke="#787878" stroke-width="1.15" fill="none"/>
+<rect x="252.5" y="553" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="331.5" y="594.005" font-size="29" fill="black">1 s</text>
+<rect x="479.5" y="553" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="558.5" y="594.005" font-size="29" fill="black">2 s</text>
+<rect x="890" y="548" width="211" height="72" rx="0" fill="#D9D9D9" stroke="#777777" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="995.5" y="592.97" font-size="26" fill="black">滤波窗口时长</text>
+<path d="M331.5 615 L331.5 660" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M331.5 615 L558.5 660" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M558.5 615 L331.5 660" stroke="#787878" stroke-width="1.15" fill="none"/>
+<path d="M558.5 615 L558.5 660" stroke="#787878" stroke-width="1.15" fill="none"/>
+<rect x="252.5" y="660" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="331.5" y="701.005" font-size="29" fill="black">3</text>
+<rect x="479.5" y="660" width="158" height="62" rx="0" fill="white" stroke="#818181" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="558.5" y="701.005" font-size="29" fill="black">5</text>
+<rect x="890" y="655" width="211" height="72" rx="0" fill="#D9D9D9" stroke="#777777" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="995.5" y="699.97" font-size="26" fill="black">重复次数</text>
+</g></svg>

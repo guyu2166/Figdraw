@@ -2,11 +2,11 @@
 
 ## 选工具
 
-数据、拟合和统计图用数值绘图。二维机制、构造及关系图优先用可编辑 SVG、CAD 或矢量绘图代码。准确三维装配取实际几何和相机参数，定量计算场取求解器输出。照片仅从实际素材取图。若仅需概念图，说明是否按比例绘制，图中文字和箭头最后单独排版。不要把数据、公式或关键几何交给生图模型猜测。
+所有成图均从 Python 或 Origin 直接导出，不使用生成式图片或水印素材。曲线从实际数据绘制，二维机理和构造图以 Python 矢量图为主，三维装配与计算场读取真实几何、相机参数和求解器数据。照片仅从实际素材取图。图中文字和箭头另作矢量层。每次输出后执行[回读和验图](inspection.md)。
 
 ## Python
 
-依赖 NumPy、Matplotlib、fontTools，建议使用支持 `layout="constrained"` 及 `get_layout_engine` 的版本。定位本技能的 SKILL.md 所在目录，将其 scripts 目录加入 sys.path，或在工作副本中保留 scripts 与 assets 同级。不要依赖目录名，输出另放用户工作目录。仅运行样式演示可在技能根目录执行下列命令，把 OUTPUT 替换为绝对输出目录。
+依赖 NumPy、Matplotlib、fontTools、Pillow 和 PyMuPDF，建议使用支持 `layout="constrained"` 及 `get_layout_engine` 的版本。定位本技能的 SKILL.md 所在目录，将其 scripts 目录加入 sys.path，或在工作副本中保留 scripts 与 assets 同级。不要依赖目录名，输出另放用户工作目录。仅运行样式演示可在技能根目录执行下列命令，把 OUTPUT 替换为绝对输出目录。
 
 ```sh
 python -B scripts/figstyle.py --demo OUTPUT
@@ -68,11 +68,11 @@ dimension(ax, (8,13), (52,13), -6, r"$L$")
 export(fig, "output/section")
 ```
 
-## Origin 和其他软件
+## Origin 原生导出
 
 先把数据列、对象、单位、组列顺序和符号列成对应表。曲线用 XY 线图或线加符号，保持原采样顺序。柱图按分组或百分比堆积，必要时增加双层分类标签。按最终图宽设定图页、图层尺寸、轴刻度、线型和图例，再把样式保存为模板。多面板统一外框、间距和轴域。RGB 取 styles.json 的十六进制色，每两位依次为红、绿、蓝通道。Origin 的符号大小按实际印刷直径与线宽比微调，不直接照搬其他软件的数值。
 
-支持原生环境时交付所要求的工程文件。无原生环境时提供数据表、对象与样式对应表、可复现绘图文件及简短迁移步骤，不把位图改后缀冒充可编辑工程。精确剖面、装配和计算场优先由 CAD、仿真软件或矢量工具生成，再统一配图。
+支持原生环境时交付所要求的工程文件。无原生环境时提供数据表、对象与样式对应表、可复现绘图文件及简短迁移步骤，不把位图改后缀冒充可编辑工程。CAD 与仿真软件可提供输入资料，最终图页由 Origin 或 Python 输出。
 
 ## 标定和双图例
 
@@ -81,3 +81,15 @@ export(fig, "output/section")
 - `x = fraction_ticks(ax, ["1/240", "1/120", "1/60"])` 返回横坐标。把 x 传给画线函数，切勿把字符串当成等间距坐标。真实数据的采样点可比标示刻度多。
 - `threshold(ax, limit, lw=.7, zorder=1)` 传入原资料规定的限值。先给曲线、事件分别设置 label，传入对应句柄列表 `dual_legend(ax, curves, events, gap=4, frameon=True)`。不要重复添加常规图例。示例参见 figstyle.py 的 threshold-demo 部分。
 - 用 imshow 默认坐标完成图像定位，确认等比例后调用 `scale_bar(ax, 10, "mm", units_per_x=0.2, uniform_scale=True, color="black")`。示例标尺占 50 像素。实际图片需提供自身标定值，修改 extent 后换算为每个横坐标单位的物理长度。
+
+## 多条能量时程
+
+从 figstyle 导入 energy_history。传入共享时间向量和按从上到下预期顺序排列的有名曲线，最多三条。每条代表原始纵坐标，脚本不归一化也不求累计值。若输入单位为焦耳，调用示例如下。
+
+```python
+from figstyle import energy_history
+energy_history(ax, t, {"Input energy": input_j, "Structural dissipation": structure_j,
+                       "Inerter dissipation": inerter_j}, ylabel="Energy / J")
+```
+
+若未确认可比性，用 `fill=False`。独立分母需另行说明。自动模式检测负值、顺序交叉和 NaN。原图为归一化能量，只有已完成并核实归一化的数据才沿用默认纵轴名。演示命令额外输出 energy-demo.svg。

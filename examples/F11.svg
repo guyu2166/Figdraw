@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1130" height="850" viewBox="0 0 1130 850">
+<title>Two-story structure and ideal linear viscoelastic isolation law</title>
+<g font-family="'Times New Roman',SimSun" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="0" y="0" width="1130" height="850" rx="0" fill="white" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="49" y="47" width="349" height="63" rx="0" fill="#DDD" stroke="#181818" stroke-width="3" stroke-dasharray="none"/>
+<text x="223.5" y="87" fill="#181818" font-size="35"><tspan font-style="italic">m</tspan><tspan dy="7.7" font-style="normal" font-size="25.2">2</tspan><tspan dy="-7.7">&#8203;</tspan></text>
+<path d="M399 80 L477 80" stroke="#C22330" stroke-width="3.1" fill="none"/>
+<path d="M491 80 L477.0 72.02 L477.0 87.98 Z" stroke="#C22330" stroke-width="1" fill="#C22330"/>
+<text x="445" y="63" fill="#C22330" font-size="30"><tspan font-style="italic">u</tspan><tspan dy="6.6" font-style="normal" font-size="21.6">2</tspan><tspan dy="-6.6">&#8203;</tspan></text>
+<rect x="49" y="268" width="349" height="63" rx="0" fill="#D1D1D1" stroke="#181818" stroke-width="3" stroke-dasharray="none"/>
+<text x="223.5" y="308" fill="#181818" font-size="35"><tspan font-style="italic">m</tspan><tspan dy="7.7" font-style="normal" font-size="25.2">1</tspan><tspan dy="-7.7">&#8203;</tspan></text>
+<path d="M399 301 L477 301" stroke="#C22330" stroke-width="3.1" fill="none"/>
+<path d="M491 301 L477.0 293.02 L477.0 308.98 Z" stroke="#C22330" stroke-width="1" fill="#C22330"/>
+<text x="445" y="284" fill="#C22330" font-size="30"><tspan font-style="italic">u</tspan><tspan dy="6.6" font-style="normal" font-size="21.6">1</tspan><tspan dy="-6.6">&#8203;</tspan></text>
+<rect x="49" y="489" width="349" height="63" rx="0" fill="#BCBCBC" stroke="#181818" stroke-width="3" stroke-dasharray="none"/>
+<text x="223.5" y="529" fill="#181818" font-size="35"><tspan font-style="italic">m</tspan><tspan dy="7.7" font-style="italic" font-size="25.2">b</tspan><tspan dy="-7.7">&#8203;</tspan></text>
+<path d="M399 522 L477 522" stroke="#C22330" stroke-width="3.1" fill="none"/>
+<path d="M491 522 L477.0 514.02 L477.0 529.98 Z" stroke="#C22330" stroke-width="1" fill="#C22330"/>
+<text x="445" y="505" fill="#C22330" font-size="30"><tspan font-style="italic">u</tspan><tspan dy="6.6" font-style="italic" font-size="21.6">b</tspan><tspan dy="-6.6">&#8203;</tspan></text>
+<path d="M96 268 V219.0 M351 110 V159.0" stroke="#181818" stroke-width="3" fill="none"/>
+<path d="M96 159.0 v60 M351 159.0 v60" stroke="#181818" stroke-width="2.8" fill="none"/>
+<path d="M96 159.0 H173.5 L179.5 143.0 L187.5 175.0 L195.5 143.0 L203.5 175.0 L211.5 143.0 L219.5 175.0 L227.5 143.0 L235.5 175.0 L243.5 143.0 L251.5 175.0 L259.5 143.0 L267.5 175.0 L273.5 159.0 H351" stroke="#181818" stroke-width="2.8" fill="none"/>
+<text x="132" y="148.1" fill="#181818" font-size="27"><tspan font-style="italic">k</tspan><tspan dy="5.94" font-style="normal" font-size="19.44">2</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<path d="M96 219.0 H190.5 M252.5 203.0 H190.5 V235.0 H252.5" stroke="#181818" stroke-width="2.8" fill="none"/>
+<path d="M219.5 206.0 v26 M219.5 219.0 H351" stroke="#181818" stroke-width="3.5" fill="none"/>
+<text x="132" y="208.1" fill="#181818" font-size="27"><tspan font-style="italic">c</tspan><tspan dy="5.94" font-style="normal" font-size="19.44">2</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<path d="M96 489 V440.0 M351 331 V380.0" stroke="#181818" stroke-width="3" fill="none"/>
+<path d="M96 380.0 v60 M351 380.0 v60" stroke="#181818" stroke-width="2.8" fill="none"/>
+<path d="M96 380.0 H173.5 L179.5 364.0 L187.5 396.0 L195.5 364.0 L203.5 396.0 L211.5 364.0 L219.5 396.0 L227.5 364.0 L235.5 396.0 L243.5 364.0 L251.5 396.0 L259.5 364.0 L267.5 396.0 L273.5 380.0 H351" stroke="#181818" stroke-width="2.8" fill="none"/>
+<text x="132" y="369.1" fill="#181818" font-size="27"><tspan font-style="italic">k</tspan><tspan dy="5.94" font-style="normal" font-size="19.44">1</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<path d="M96 440.0 H190.5 M252.5 424.0 H190.5 V456.0 H252.5" stroke="#181818" stroke-width="2.8" fill="none"/>
+<path d="M219.5 427.0 v26 M219.5 440.0 H351" stroke="#181818" stroke-width="3.5" fill="none"/>
+<text x="132" y="429.1" fill="#181818" font-size="27"><tspan font-style="italic">c</tspan><tspan dy="5.94" font-style="normal" font-size="19.44">1</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<path d="M96 710 V661.0 M351 552 V601.0" stroke="#181818" stroke-width="3" fill="none"/>
+<path d="M96 601.0 v60 M351 601.0 v60" stroke="#181818" stroke-width="2.8" fill="none"/>
+<path d="M96 601.0 H173.5 L179.5 585.0 L187.5 617.0 L195.5 585.0 L203.5 617.0 L211.5 585.0 L219.5 617.0 L227.5 585.0 L235.5 617.0 L243.5 585.0 L251.5 617.0 L259.5 585.0 L267.5 617.0 L273.5 601.0 H351" stroke="#181818" stroke-width="2.8" fill="none"/>
+<text x="132" y="590.1" fill="#181818" font-size="27"><tspan font-style="italic">k</tspan><tspan dy="5.94" font-style="italic" font-size="19.44">b</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<path d="M96 661.0 H190.5 M252.5 645.0 H190.5 V677.0 H252.5" stroke="#181818" stroke-width="2.8" fill="none"/>
+<path d="M219.5 648.0 v26 M219.5 661.0 H351" stroke="#181818" stroke-width="3.5" fill="none"/>
+<text x="132" y="650.1" fill="#181818" font-size="27"><tspan font-style="italic">c</tspan><tspan dy="5.94" font-style="italic" font-size="19.44">b</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<rect x="24" y="710" width="411" height="11" rx="0" fill="#888" stroke="#181818" stroke-width="2" stroke-dasharray="none"/>
+<path d="M40 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M58 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M76 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M94 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M112 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M130 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M148 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M166 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M184 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M202 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M220 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M238 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M256 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M274 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M292 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M310 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M328 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M346 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M364 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M382 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M400 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<path d="M418 722 l-13 14" stroke="#181818" stroke-width="1.6" fill="none"/>
+<text x="179" y="770.97" font-size="26" fill="black">Moving ground</text>
+<path d="M335 778 L413 778" stroke="#C22330" stroke-width="3.1" fill="none"/>
+<path d="M427 778 L413.0 770.02 L413.0 785.98 Z" stroke="#C22330" stroke-width="1" fill="#C22330"/>
+<text x="381" y="761" fill="#C22330" font-size="30"><tspan font-style="italic">x</tspan><tspan dy="6.6" font-style="italic" font-size="21.6">g</tspan><tspan dy="-6.6">&#8203;</tspan></text>
+<rect x="538" y="29" width="560" height="330" rx="17" fill="none" stroke="#C22330" stroke-width="2.2" stroke-dasharray="9 6"/>
+<rect x="538" y="384" width="560" height="381" rx="17" fill="none" stroke="#C22330" stroke-width="2.2" stroke-dasharray="9 6"/>
+<text x="818" y="76.35" font-size="30" fill="#246A9F">Linear viscoelastic isolator</text>
+<path d="M700 136 v60 M936 136 v60" stroke="#181818" stroke-width="2.8" fill="none"/>
+<path d="M700 136 H768.0 L774.0 120 L782.0 152 L790.0 120 L798.0 152 L806.0 120 L814.0 152 L822.0 120 L830.0 152 L838.0 120 L846.0 152 L854.0 120 L862.0 152 L868.0 136 H936" stroke="#181818" stroke-width="2.8" fill="none"/>
+<text x="736" y="125.1" fill="#181818" font-size="27"><tspan font-style="italic">k</tspan><tspan dy="5.94" font-style="italic" font-size="19.44">b</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<path d="M700 196 H785.0 M847.0 180 H785.0 V212 H847.0" stroke="#181818" stroke-width="2.8" fill="none"/>
+<path d="M814.0 183 v26 M814.0 196 H936" stroke="#181818" stroke-width="3.5" fill="none"/>
+<text x="736" y="185.1" fill="#181818" font-size="27"><tspan font-style="italic">c</tspan><tspan dy="5.94" font-style="italic" font-size="19.44">b</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<path d="M649 166 H700 M936 166 H987" stroke="#181818" stroke-width="3" fill="none"/>
+<circle cx="649" cy="166" r="6" fill="#181818"/>
+<text x="649" y="145.7" fill="#181818" font-size="29"><tspan font-style="italic">x</tspan><tspan dy="6.38" font-style="italic" font-size="20.88">g</tspan><tspan dy="-6.38">&#8203;</tspan></text>
+<circle cx="987" cy="166" r="6" fill="#181818"/>
+<text x="987" y="145.7" fill="#181818" font-size="29"><tspan font-style="italic">x</tspan><tspan dy="6.38" font-style="italic" font-size="20.88">b</tspan><tspan dy="-6.38">&#8203;</tspan></text>
+<text x="818" y="268.3" fill="#181818" font-size="31"><tspan font-style="italic">u</tspan><tspan dy="6.82" font-style="italic" font-size="22.32">b</tspan><tspan dy="-6.82">&#8203;</tspan><tspan font-style="normal"> </tspan><tspan font-style="normal">=</tspan><tspan font-style="normal"> </tspan><tspan font-style="italic">x</tspan><tspan dy="6.82" font-style="italic" font-size="22.32">b</tspan><tspan dy="-6.82">&#8203;</tspan><tspan font-style="normal"> </tspan><tspan font-style="normal">−</tspan><tspan font-style="normal"> </tspan><tspan font-style="italic">x</tspan><tspan dy="6.82" font-style="italic" font-size="22.32">g</tspan><tspan dy="-6.82">&#8203;</tspan></text>
+<text x="818" y="322.3" fill="#181818" font-size="31"><tspan font-style="italic">F</tspan><tspan dy="6.82" font-style="italic" font-size="22.32">b</tspan><tspan dy="-6.82">&#8203;</tspan><tspan font-style="normal"> </tspan><tspan font-style="normal">=</tspan><tspan font-style="normal"> </tspan><tspan font-style="italic">k</tspan><tspan dy="6.82" font-style="italic" font-size="22.32">b</tspan><tspan dy="-6.82">&#8203;</tspan><tspan font-style="normal"> </tspan><tspan font-style="italic">u</tspan><tspan dy="6.82" font-style="italic" font-size="22.32">b</tspan><tspan dy="-6.82">&#8203;</tspan><tspan font-style="normal"> </tspan><tspan font-style="normal">+</tspan><tspan font-style="normal"> </tspan><tspan font-style="italic">c</tspan><tspan dy="6.82" font-style="italic" font-size="22.32">b</tspan><tspan dy="-6.82">&#8203;</tspan><tspan font-style="normal"> </tspan><tspan font-style="normal">d</tspan><tspan font-style="italic">u</tspan><tspan dy="6.82" font-style="italic" font-size="22.32">b</tspan><tspan dy="-6.82">&#8203;</tspan><tspan font-style="normal">/</tspan><tspan font-style="normal">d</tspan><tspan font-style="italic">t</tspan></text>
+<text x="818" y="433.35" font-size="30" fill="#246A9F">Harmonic response</text>
+<path d="M610 578 L1013 578" stroke="black" stroke-width="1.9" fill="none"/>
+<path d="M1023 578 L1013.0 572.3 L1013.0 583.7 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M818 698 L818 466" stroke="black" stroke-width="1.9" fill="none"/>
+<path d="M818 456 L812.3 466.0 L823.7 466.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<text x="1052" y="588.1" fill="#181818" font-size="27"><tspan font-style="italic">u</tspan><tspan dy="5.94" font-style="italic" font-size="19.44">b</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<text x="791" y="467.1" fill="#181818" font-size="27"><tspan font-style="italic">F</tspan><tspan dy="5.94" font-style="italic" font-size="19.44">b</tspan><tspan dy="-5.94">&#8203;</tspan></text>
+<path d="M649 660 L987 496" stroke="#777" stroke-width="1.9" stroke-dasharray="7 5"/>
+<path d="M818.000 516.000 L822.424 513.875 L826.845 511.793 L831.260 509.757 L835.665 507.768 L840.059 505.827 L844.437 503.936 L848.798 502.095 L853.137 500.306 L857.452 498.571 L861.740 496.889 L865.999 495.264 L870.224 493.695 L874.413 492.184 L878.564 490.732 L882.674 489.339 L886.738 488.008 L890.756 486.738 L894.724 485.530 L898.640 484.386 L902.500 483.306 L906.302 482.291 L910.044 481.342 L913.723 480.459 L917.336 479.643 L920.881 478.894 L924.355 478.213 L927.757 477.600 L931.083 477.056 L934.332 476.582 L937.501 476.177 L940.588 475.841 L943.591 475.576 L946.509 475.381 L949.338 475.256 L952.077 475.202 L954.724 475.218 L957.277 475.304 L959.735 475.461 L962.096 475.689 L964.358 475.986 L966.520 476.353 L968.580 476.790 L970.537 477.296 L972.389 477.872 L974.136 478.516 L975.775 479.228 L977.306 480.007 L978.729 480.854 L980.041 481.768 L981.241 482.747 L982.331 483.792 L983.307 484.901 L984.170 486.074 L984.919 487.311 L985.554 488.609 L986.074 489.968 L986.479 491.388 L986.768 492.868 L986.942 494.405 L987.000 496.000 L986.942 497.651 L986.768 499.357 L986.479 501.117 L986.074 502.930 L985.554 504.794 L984.919 506.708 L984.170 508.672 L983.307 510.682 L982.331 512.739 L981.241 514.841 L980.041 516.986 L978.729 519.172 L977.306 521.399 L975.775 523.665 L974.136 525.968 L972.389 528.307 L970.537 530.680 L968.580 533.085 L966.520 535.521 L964.358 537.986 L962.096 540.478 L959.735 542.997 L957.277 545.539 L954.724 548.103 L952.077 550.688 L949.338 553.292 L946.509 555.912 L943.591 558.548 L940.588 561.197 L937.501 563.858 L934.332 566.528 L931.083 569.206 L927.757 571.890 L924.355 574.579 L920.881 577.269 L917.336 579.961 L913.723 582.651 L910.044 585.337 L906.302 588.019 L902.500 590.694 L898.640 593.360 L894.724 596.015 L890.756 598.658 L886.738 601.287 L882.674 603.900 L878.564 606.496 L874.413 609.072 L870.224 611.626 L865.999 614.158 L861.740 616.664 L857.452 619.144 L853.137 621.596 L848.798 624.018 L844.437 626.409 L840.059 628.766 L835.665 631.089 L831.260 633.375 L826.845 635.623 L822.424 637.832 L818.000 640.000 L813.576 642.125 L809.155 644.207 L804.740 646.243 L800.335 648.232 L795.941 650.173 L791.563 652.064 L787.202 653.905 L782.863 655.694 L778.548 657.429 L774.260 659.111 L770.001 660.736 L765.776 662.305 L761.587 663.816 L757.436 665.268 L753.326 666.661 L749.262 667.992 L745.244 669.262 L741.276 670.470 L737.360 671.614 L733.500 672.694 L729.698 673.709 L725.956 674.658 L722.277 675.541 L718.664 676.357 L715.119 677.106 L711.645 677.787 L708.243 678.400 L704.917 678.944 L701.668 679.418 L698.499 679.823 L695.412 680.159 L692.409 680.424 L689.491 680.619 L686.662 680.744 L683.923 680.798 L681.276 680.782 L678.723 680.696 L676.265 680.539 L673.904 680.311 L671.642 680.014 L669.480 679.647 L667.420 679.210 L665.463 678.704 L663.611 678.128 L661.864 677.484 L660.225 676.772 L658.694 675.993 L657.271 675.146 L655.959 674.232 L654.759 673.253 L653.669 672.208 L652.693 671.099 L651.830 669.926 L651.081 668.689 L650.446 667.391 L649.926 666.032 L649.521 664.612 L649.232 663.132 L649.058 661.595 L649.000 660.000 L649.058 658.349 L649.232 656.643 L649.521 654.883 L649.926 653.070 L650.446 651.206 L651.081 649.292 L651.830 647.328 L652.693 645.318 L653.669 643.261 L654.759 641.159 L655.959 639.014 L657.271 636.828 L658.694 634.601 L660.225 632.335 L661.864 630.032 L663.611 627.693 L665.463 625.320 L667.420 622.915 L669.480 620.479 L671.642 618.014 L673.904 615.522 L676.265 613.003 L678.723 610.461 L681.276 607.897 L683.923 605.312 L686.662 602.708 L689.491 600.088 L692.409 597.452 L695.412 594.803 L698.499 592.142 L701.668 589.472 L704.917 586.794 L708.243 584.110 L711.645 581.421 L715.119 578.731 L718.664 576.039 L722.277 573.349 L725.956 570.663 L729.698 567.981 L733.500 565.306 L737.360 562.640 L741.276 559.985 L745.244 557.342 L749.262 554.713 L753.326 552.100 L757.436 549.504 L761.587 546.928 L765.776 544.374 L770.001 541.842 L774.260 539.336 L778.548 536.856 L782.863 534.404 L787.202 531.982 L791.563 529.591 L795.941 527.234 L800.335 524.911 L804.740 522.625 L809.155 520.377 L813.576 518.168 Z" stroke="#246A9F" stroke-width="3.2" fill="none"/>
+<path d="M8 0 L-8 -5 L-8 5 Z" transform="translate(903.4351346636191 483.0522276492874) rotate(-15.123207808910651)" fill="#246A9F"/>
+<path d="M8 0 L-8 -5 L-8 5 Z" transform="translate(732.5648653363809 672.9477723507126) rotate(164.87679219108935)" fill="#246A9F"/>
+<text x="818" y="733.7" fill="#181818" font-size="29"><tspan font-style="italic">u</tspan><tspan dy="6.38" font-style="italic" font-size="20.88">b</tspan><tspan dy="-6.38">&#8203;</tspan><tspan font-style="normal"> </tspan><tspan font-style="normal">=</tspan><tspan font-style="normal"> </tspan><tspan font-style="italic">U</tspan><tspan font-style="normal"> </tspan><tspan font-style="normal">sin</tspan><tspan font-style="normal">(</tspan><tspan font-style="italic">ω</tspan><tspan font-style="italic">t</tspan><tspan font-style="normal">)</tspan></text>
+<text x="228" y="825.97" font-size="26" fill="black">Absolute displacement</text>
+<text x="403" y="825.7" fill="#181818" font-size="29"><tspan font-style="italic">x</tspan><tspan dy="6.38" font-style="italic" font-size="20.88">i</tspan><tspan dy="-6.38">&#8203;</tspan></text>
+<text x="654" y="825.97" font-size="26" fill="black">Relative to ground</text>
+<text x="923" y="825.7" fill="#181818" font-size="29"><tspan font-style="italic">u</tspan><tspan dy="6.38" font-style="italic" font-size="20.88">i</tspan><tspan dy="-6.38">&#8203;</tspan><tspan font-style="normal"> </tspan><tspan font-style="normal">=</tspan><tspan font-style="normal"> </tspan><tspan font-style="italic">x</tspan><tspan dy="6.38" font-style="italic" font-size="20.88">i</tspan><tspan dy="-6.38">&#8203;</tspan><tspan font-style="normal"> </tspan><tspan font-style="normal">−</tspan><tspan font-style="normal"> </tspan><tspan font-style="italic">x</tspan><tspan dy="6.38" font-style="italic" font-size="20.88">g</tspan><tspan dy="-6.38">&#8203;</tspan></text>
+</g></svg>

@@ -84,5 +84,10 @@
     {"key":"Stage 2","color":"#1515CF","ls":"none","marker":"s","hatch":""},
     {"key":"Stage 3","color":"#ED8B1C","ls":"none","marker":"D","hatch":""},
     {"key":"Stage 4","color":"#10B522","ls":"none","marker":"^","hatch":""}
+  ],
+  "energy_history": [
+    {"key":"Input energy","color":"#252525","ls":"-","marker":"","hatch":""},
+    {"key":"Structural dissipation","color":"#3986CC","ls":"--","marker":"","hatch":""},
+    {"key":"Inerter dissipation","color":"#E33832","ls":"-.","marker":"","hatch":""}
   ]
 }

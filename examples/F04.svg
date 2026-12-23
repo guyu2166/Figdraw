@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1570" height="360" viewBox="0 0 1570 360">
+<title>Static room features projected to match the temporal encoders</title>
+<g font-family="'Times New Roman',SimSun" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="0" y="0" width="1570" height="360" rx="0" fill="white" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="15" y="14" width="1520" height="332" rx="24" fill="#F9F5EC" stroke="#333333" stroke-width="2.5" stroke-dasharray="16 9"/>
+<text x="156" y="64.04" font-size="32" fill="#702D88">Room features</text>
+<text x="1234" y="63.35" font-size="30" fill="#0085C7">Feature extraction</text>
+<path d="M59.5 153.5 l47 -30 v99 l-47 30 Z" stroke="#716966" stroke-width="1.5" fill="#EEEEEE"/>
+<g transform="translate(83 188) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(4,)</text>
+</g>
+<path d="M117 174 L456 174" stroke="#122CAA" stroke-width="12" fill="none"/>
+<path d="M473 174 L456.0 164.31 L456.0 183.69 Z" stroke="#122CAA" stroke-width="1" fill="#122CAA"/>
+<text x="294" y="132.315" font-size="27" fill="black">Dense, 24 units</text>
+<text x="294" y="231.375" font-size="25" fill="black">ReLU</text>
+<text x="294" y="263.875" font-size="25" fill="black">Reshape to (3, 8)</text>
+<path d="M482.5 118.0 l71 -30 v142 l-71 30 Z" stroke="#716966" stroke-width="1.5" fill="#EEEEEE"/>
+<g transform="translate(518 174) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(3, 8)</text>
+</g>
+<path d="M584 174 L923 174" stroke="#F5C449" stroke-width="12" fill="none"/>
+<path d="M940 174 L923.0 164.31 L923.0 183.69 Z" stroke="#F5C449" stroke-width="1" fill="#F5C449"/>
+<text x="761" y="132.315" font-size="27" fill="black">Upsample by 2</text>
+<text x="761" y="231.375" font-size="25" fill="black">Conv1D, 16 filters</text>
+<text x="761" y="263.875" font-size="25" fill="black">Kernel 3, same + ReLU</text>
+<path d="M949.5 104.0 l71 -30 v170 l-71 30 Z" stroke="#716966" stroke-width="1.5" fill="#EEEEEE"/>
+<g transform="translate(985 174) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(6, 16)</text>
+</g>
+<path d="M1051 174 L1390 174" stroke="#F5C449" stroke-width="12" fill="none"/>
+<path d="M1407 174 L1390.0 164.31 L1390.0 183.69 Z" stroke="#F5C449" stroke-width="1" fill="#F5C449"/>
+<text x="1228" y="132.315" font-size="27" fill="black">Upsample by 2</text>
+<text x="1228" y="231.375" font-size="25" fill="black">Conv1D, 32 filters</text>
+<text x="1228" y="263.875" font-size="25" fill="black">Kernel 3, same + ReLU</text>
+<path d="M1416.5 90.0 l71 -30 v198 l-71 30 Z" stroke="#716966" stroke-width="1.5" fill="#EEEEEE"/>
+<g transform="translate(1452 174) rotate(-90)">
+<text x="0" y="8.625" font-size="25" fill="black">(12, 32)</text>
+</g>
+<path d="M1492 174 L1546 174" stroke="#718B33" stroke-width="12" fill="none"/>
+<path d="M1563 174 L1546.0 164.31 L1546.0 183.69 Z" stroke="#718B33" stroke-width="1" fill="#718B33"/>
+<text x="765" y="319.28" font-size="24" fill="#0085C7">Static inputs are floor area, ceiling height, window-to-wall ratio and occupancy limit.</text>
+</g></svg>

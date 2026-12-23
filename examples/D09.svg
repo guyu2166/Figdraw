@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="1530" viewBox="0 0 1050 1530">
+<title>Simulated annealing for minimization</title>
+<g font-family="'Times New Roman',SimSun" font-weight="400" text-anchor="middle" stroke-linejoin="round">
+<rect x="0" y="0" width="1050" height="1530" rx="0" fill="white" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="384.0" y="15.0" width="192" height="62" rx="25" fill="#FFF2CC" stroke="black" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="480" y="56.005" font-size="29" fill="black">Start</text>
+<path d="M480 77 L480 91" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M480 105 L487.98 91.0 L472.02 91.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="127.0" y="105.0" width="706" height="122" rx="0" fill="#E7E6E6" stroke="black" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="480" y="138.305" font-size="29" fill="black">Minimize f. Choose feasible x and set best b ← x.</text>
+<text x="480" y="176.005" font-size="29" fill="black">Set T &gt; τ &gt; 0 and a cooling factor 0 &lt; α &lt; 1.</text>
+<text x="480" y="213.705" font-size="29" fill="black">Choose an integer chain length M ≥ 1.</text>
+<path d="M480 227 L480 242" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M480 256 L487.98 242.0 L472.02 242.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="260.0" y="256.0" width="440" height="62" rx="0" fill="#E7E6E6" stroke="black" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="480" y="297.005" font-size="29" fill="black">Reset the trial count k ← 0</text>
+<path d="M480 318 L480 336" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M480 350 L487.98 336.0 L472.02 336.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="115.0" y="350.0" width="730" height="102" rx="0" fill="#E7E6E6" stroke="black" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="480" y="392.155" font-size="29" fill="black">Propose a feasible neighbor y of x at temperature T.</text>
+<text x="480" y="429.855" font-size="29" fill="black">Compute Δ = f(y) − f(x) and draw u uniformly on [0, 1).</text>
+<path d="M480 452 L480 466" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M480 480 L487.98 466.0 L472.02 466.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M138 557 L480 480 L822 557 L480 634 Z" stroke="black" stroke-width="2.3" fill="#FCE4D6"/>
+<text x="480" y="548.155" font-size="29" fill="black">Accept y?</text>
+<text x="480" y="585.855" font-size="29" fill="black">Δ ≤ 0 or u &lt; exp(−Δ/T)</text>
+<path d="M138 557 L138 658" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M138 672 L145.98 658.0 L130.02 658.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M822 557 L822 658" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M822 672 L829.98 658.0 L814.02 658.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<g font-style="italic">
+<text x="99" y="628.35" font-size="30" fill="#AE1010">Yes</text>
+</g>
+<g font-style="italic">
+<text x="863" y="628.35" font-size="30" fill="#AE1010">No</text>
+</g>
+<rect x="66.0" y="672.0" width="396" height="92" rx="0" fill="#E7E6E6" stroke="black" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="264" y="709.155" font-size="29" fill="black">Set x ← y.</text>
+<text x="264" y="746.855" font-size="29" fill="black">If f(x) &lt; f(b), set b ← x.</text>
+<rect x="545.5" y="672.0" width="399" height="92" rx="0" fill="#E7E6E6" stroke="black" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="745" y="709.155" font-size="29" fill="black">Keep the current solution x</text>
+<text x="745" y="746.855" font-size="29" fill="black">and the best solution b.</text>
+<path d="M264 764 V796 H745 V764" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M480 796 L480 808" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M480 822 L487.98 808.0 L472.02 808.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="320.0" y="822.0" width="320" height="62" rx="0" fill="#E7E6E6" stroke="black" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="480" y="863.005" font-size="29" fill="black">Set k ← k + 1</text>
+<path d="M480 884 L480 902" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M480 916 L487.98 902.0 L472.02 902.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M115 975 L480 916 L845 975 L480 1034 Z" stroke="black" stroke-width="2.3" fill="#FCE4D6"/>
+<text x="480" y="985.005" font-size="29" fill="black">Is k = M?</text>
+<path d="M115 975 L27 975 L27 401 L101 401" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M115 401 L101.0 393.02 L101.0 408.98 Z" stroke="black" stroke-width="1" fill="black"/>
+<g font-style="italic">
+<text x="69" y="961.35" font-size="30" fill="#AE1010">No</text>
+</g>
+<path d="M480 1034 L480 1062" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M480 1076 L487.98 1062.0 L472.02 1062.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<g font-style="italic">
+<text x="439" y="1064.35" font-size="30" fill="#AE1010">Yes</text>
+</g>
+<path d="M115 1135 L480 1076 L845 1135 L480 1194 Z" stroke="black" stroke-width="2.3" fill="#FCE4D6"/>
+<text x="480" y="1145.01" font-size="29" fill="black">Is αT ≤ τ?</text>
+<path d="M115 1135 L27 1135 L27 1315 L480 1315 L480 1328" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M480 1342 L487.98 1328.0 L472.02 1328.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<g font-style="italic">
+<text x="71" y="1172.35" font-size="30" fill="#AE1010">Yes</text>
+</g>
+<path d="M480 1194 L480 1223" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M480 1237 L487.98 1223.0 L472.02 1223.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<g font-style="italic">
+<text x="442" y="1226.35" font-size="30" fill="#AE1010">No</text>
+</g>
+<rect x="260.0" y="1237.0" width="440" height="62" rx="0" fill="#E7E6E6" stroke="black" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="480" y="1278.01" font-size="29" fill="black">Cool the system. Set T ← αT.</text>
+<path d="M700 1268 L1020 1268 L1020 287 L714 287" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M700 287 L714.0 294.98 L714.0 279.02 Z" stroke="black" stroke-width="1" fill="black"/>
+<path d="M283 1342 H711 L677 1418 H249 Z" stroke="black" stroke-width="2.2" fill="#D6E0F0"/>
+<text x="480" y="1390.35" font-size="30" fill="black">Return b and f(b)</text>
+<path d="M480 1418 L480 1437" stroke="black" stroke-width="2.4" fill="none"/>
+<path d="M480 1451 L487.98 1437.0 L472.02 1437.0 Z" stroke="black" stroke-width="1" fill="black"/>
+<rect x="384.0" y="1451.0" width="192" height="62" rx="25" fill="#FFF2CC" stroke="black" stroke-width="2.2" stroke-dasharray="none"/>
+<text x="480" y="1492.01" font-size="29" fill="black">End</text>
+</g></svg>
