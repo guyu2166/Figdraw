@@ -1,0 +1,88 @@
+{
+  "series": [
+    {"key":"1","color":"#525152","ls":"-","marker":"s","hatch":""},
+    {"key":"2","color":"#F24041","ls":"-","marker":"o","hatch":""},
+    {"key":"3","color":"#1A6EDD","ls":"-","marker":"^","hatch":""},
+    {"key":"4","color":"#36AE6C","ls":"-","marker":"v","hatch":""},
+    {"key":"5","color":"#B177DE","ls":"-","marker":"D","hatch":""},
+    {"key":"6","color":"#CC9A02","ls":"-","marker":"<","hatch":""}
+  ],
+  "simulation": [
+    {"key":"1","color":"#525152","ls":"-","marker":"s","hatch":""},
+    {"key":"2","color":"#F24041","ls":"-","marker":"o","hatch":""},
+    {"key":"3","color":"#1A6EDD","ls":"-","marker":"^","hatch":""},
+    {"key":"Simulation","color":"#36AE6C","ls":"-","marker":"D","hatch":""}
+  ],
+  "vivid": [
+    {"key":"1","color":"#000000","ls":"-","marker":"s","hatch":""},
+    {"key":"2","color":"#FF0000","ls":"-","marker":"o","hatch":""},
+    {"key":"3","color":"#0000FF","ls":"-","marker":"^","hatch":""},
+    {"key":"Simulation","color":"#00DC00","ls":"-","marker":"D","hatch":""}
+  ],
+  "hysteresis": [
+    {"key":"1","color":"#FF0000","ls":"-","marker":"","hatch":""},
+    {"key":"2","color":"#0000FF","ls":"-","marker":"","hatch":""}
+  ],
+  "envelope": [
+    {"key":"Loop","color":"#555555","ls":"-","marker":"","hatch":""},
+    {"key":"Backbone","color":"#F24041","ls":"-","marker":"s","hatch":""}
+  ],
+  "history": [
+    {"key":"BIS","color":"#68AFDC","ls":"-.","marker":"","hatch":""},
+    {"key":"Control","color":"#E9474C","ls":"-","marker":"","hatch":""}
+  ],
+  "validation": [
+    {"key":"Theoretical","color":"#D14D4C","ls":"-","marker":"","hatch":""},
+    {"key":"Test","color":"#4EA2E5","ls":"--","marker":"","hatch":""}
+  ],
+  "spectrum": [
+    {"key":"BIS","color":"#F07772","ls":"-","marker":"","hatch":""},
+    {"key":"BIS-GTID","color":"#58A8E1","ls":"--","marker":"","hatch":""},
+    {"key":"BIS-TMDI","color":"#EAB134","ls":"-.","marker":"","hatch":""}
+  ],
+  "paper": [
+    {"key":"BIS","color":"#F07772","ls":"-","marker":"s","hatch":"///"},
+    {"key":"BIS-TMDI","color":"#EAB134","ls":"-.","marker":"o","hatch":""},
+    {"key":"BIS-GTID","color":"#58A8E1","ls":"--","marker":"^","hatch":"---"}
+  ],
+  "bars": [
+    {"key":"BIS","color":"#62B0E1","ls":"-","marker":"","hatch":"///"},
+    {"key":"BIS-TMDI","color":"#F87070","ls":"-","marker":"","hatch":"---"},
+    {"key":"BIS-GTID","color":"#F9E6C1","ls":"-","marker":"","hatch":""}
+  ],
+  "rgb": [
+    {"key":"1","color":"#FF0000","ls":"-","marker":"","hatch":""},
+    {"key":"2","color":"#0000FF","ls":"-","marker":"","hatch":""},
+    {"key":"3","color":"#00FF00","ls":"-","marker":"","hatch":""}
+  ],
+  "energy": [
+    {"key":"1","color":"#0000FF","ls":"-","marker":"","hatch":""},
+    {"key":"2","color":"#00FF00","ls":"-","marker":"","hatch":"//"}
+  ],
+  "sensitivity": [
+    {"key":"1","color":"#5A59FE","ls":"-","marker":"","hatch":""},
+    {"key":"2","color":"#FF0000","ls":"--","marker":"","hatch":""},
+    {"key":"3","color":"#00DC00","ls":":","marker":"","hatch":""}
+  ],
+  "fit": [
+    {"key":"Samples","color":"#444444","ls":"None","marker":"o","hatch":""},
+    {"key":"Fit","color":"#111111","ls":"-","marker":"","hatch":""}
+  ],
+  "overlay": [
+    {"key":"Test","color":"#999999","ls":"-","marker":"","hatch":""},
+    {"key":"FEM","color":"#2525BB","ls":"--","marker":"","hatch":""}
+  ],
+  "loading": [
+    {"key":"1","color":"#111111","ls":"-","marker":"","hatch":""}
+  ],
+  "models": [
+    {"key":"A","color":"#C62828","ls":"-","marker":"","hatch":""},
+    {"key":"B","color":"#171717","ls":"-","marker":"","hatch":""}
+  ],
+  "events": [
+    {"key":"Stage 1","color":"#EF1919","ls":"none","marker":"o","hatch":""},
+    {"key":"Stage 2","color":"#1515CF","ls":"none","marker":"s","hatch":""},
+    {"key":"Stage 3","color":"#ED8B1C","ls":"none","marker":"D","hatch":""},
+    {"key":"Stage 4","color":"#10B522","ls":"none","marker":"^","hatch":""}
+  ]
+}

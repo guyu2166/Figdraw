@@ -1,0 +1,4 @@
+interface:
+  display_name: "Figdraw"
+  short_description: "借鉴六十五幅样图的配色、线型和版式，绘制各学科的曲线、示意图与流程图"
+  default_prompt: "请用 $figdraw 按表现形式选参考图，依据我的数据或草图绘制论文插图，核对标注并提供可复用的源文件。"

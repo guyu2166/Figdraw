@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="898" viewBox="0 0 1140 898">
+<title>温度传感器标定与性能验证</title>
+<g font-family="'Times New Roman',SimSun" text-anchor="middle">
+<rect x="0" y="0" width="1140" height="898" rx="0" fill="white" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="301" y="14" width="538" height="63" rx="0" fill="#BAE0E3" stroke="#73BFC5" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="570.0" y="55.65" font-size="29" font-weight="400" fill="#091621">温度传感器标定与性能验证</text>
+<path d="M570 77 L570.0 91.0" fill="none" stroke="#24235B" stroke-width="6"/>
+<polygon points="570,108 579.52,91.0 560.48,91.0" fill="#24235B"/>
+<rect x="301" y="108" width="538" height="94" rx="0" fill="white" stroke="#9896CC" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="310" y="117" width="520" height="76" rx="0" fill="#BAE0E3" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="570.0" y="163.75" font-size="25" font-weight="400" fill="#091621">选取标定点和验证点</text>
+<rect x="20" y="108" width="218" height="94" rx="0" fill="white" stroke="#9896CC" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="29" y="117" width="200" height="76" rx="0" fill="#D9EEEF" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="129.0" y="163.75" font-size="25" font-weight="400" fill="#091621">工作温区</text>
+<rect x="902" y="108" width="218" height="94" rx="0" fill="white" stroke="#9896CC" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="911" y="117" width="200" height="76" rx="0" fill="#D9EEEF" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1011.0" y="163.75" font-size="25" font-weight="400" fill="#091621">允许误差</text>
+<path d="M238 155 L282.0 155.0" fill="none" stroke="#397D82" stroke-width="6"/>
+<polygon points="301,155 282.0,144.36 282.0,165.64" fill="#397D82"/>
+<path d="M902 155 L858.0 155.0" fill="none" stroke="#397D82" stroke-width="6"/>
+<polygon points="839,155 858.0,165.64 858.0,144.36" fill="#397D82"/>
+<path d="M570 202 L570.0 227.0" fill="none" stroke="#24235B" stroke-width="6"/>
+<polygon points="570,244 579.52,227.0 560.48,227.0" fill="#24235B"/>
+<rect x="301" y="564" width="538" height="94" rx="0" fill="white" stroke="#9896CC" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="310" y="573" width="520" height="76" rx="0" fill="#BAE0E3" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="570.0" y="619.75" font-size="25" font-weight="400" fill="#091621">在验证点重复测温</text>
+<rect x="20" y="564" width="218" height="94" rx="0" fill="white" stroke="#9896CC" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="29" y="573" width="200" height="76" rx="0" fill="#D9EEEF" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="129.0" y="619.75" font-size="25" font-weight="400" fill="#091621">换算温度</text>
+<rect x="902" y="564" width="218" height="94" rx="0" fill="white" stroke="#9896CC" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="911" y="573" width="200" height="76" rx="0" fill="#D9EEEF" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1011.0" y="619.75" font-size="25" font-weight="400" fill="#091621">参考温度</text>
+<path d="M238 611 L282.0 611.0" fill="none" stroke="#397D82" stroke-width="6"/>
+<polygon points="301,611 282.0,600.36 282.0,621.64" fill="#397D82"/>
+<path d="M902 611 L858.0 611.0" fill="none" stroke="#397D82" stroke-width="6"/>
+<polygon points="839,611 858.0,621.64 858.0,600.36" fill="#397D82"/>
+<path d="M570 658 L570.0 683.0" fill="none" stroke="#24235B" stroke-width="6"/>
+<polygon points="570,700 579.52,683.0 560.48,683.0" fill="#24235B"/>
+<rect x="301" y="700" width="538" height="94" rx="0" fill="white" stroke="#9896CC" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="310" y="709" width="520" height="76" rx="0" fill="#BAE0E3" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="570.0" y="755.75" font-size="25" font-weight="400" fill="#091621">比较最大绝对误差与限值</text>
+<rect x="20" y="700" width="218" height="94" rx="0" fill="white" stroke="#9896CC" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="29" y="709" width="200" height="76" rx="0" fill="#D9EEEF" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="129.0" y="755.75" font-size="25" font-weight="400" fill="#091621">验证误差</text>
+<rect x="902" y="700" width="218" height="94" rx="0" fill="white" stroke="#9896CC" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="911" y="709" width="200" height="76" rx="0" fill="#D9EEEF" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1011.0" y="755.75" font-size="25" font-weight="400" fill="#091621">允许误差</text>
+<path d="M238 747 L282.0 747.0" fill="none" stroke="#397D82" stroke-width="6"/>
+<polygon points="301,747 282.0,736.36 282.0,757.64" fill="#397D82"/>
+<path d="M902 747 L858.0 747.0" fill="none" stroke="#397D82" stroke-width="6"/>
+<polygon points="839,747 858.0,757.64 858.0,736.36" fill="#397D82"/>
+<path d="M570 794 L570.0 819.0" fill="none" stroke="#24235B" stroke-width="6"/>
+<polygon points="570,836 579.52,819.0 560.48,819.0" fill="#24235B"/>
+<rect x="11" y="244" width="1118" height="279" rx="0" fill="white" stroke="#24235B" stroke-width="3" stroke-dasharray="11 5"/>
+<rect x="24" y="378" width="1092" height="130" rx="0" fill="#73BFC5" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="60" y="264" width="474" height="72" rx="0" fill="#BAE0E3" stroke="#73BFC5" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="297.0" y="309.1" font-size="26" font-weight="400" fill="#091621">待温度稳定后同步读数</text>
+<path d="M167 359 h260" fill="none" stroke="black" stroke-width="5"/>
+<path d="M297 359 L297.0 349.0" fill="none" stroke="black" stroke-width="5"/>
+<polygon points="297,336 289.72,349.0 304.28,349.0" fill="black"/>
+<rect x="48" y="392" width="238" height="102" rx="0" fill="#A4A3E0" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="167.0" y="451.75" font-size="25" font-weight="400" fill="#091621">标准温度计</text>
+<path d="M167 392 V359" fill="none" stroke="black" stroke-width="4"/>
+<rect x="308" y="392" width="238" height="102" rx="0" fill="#A4A3E0" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="427.0" y="451.75" font-size="25" font-weight="400" fill="#091621">电压采集仪</text>
+<path d="M427 392 V359" fill="none" stroke="black" stroke-width="4"/>
+<rect x="606" y="264" width="474" height="72" rx="0" fill="#BAE0E3" stroke="#73BFC5" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="843.0" y="309.1" font-size="26" font-weight="400" fill="#091621">拟合温度与电压的关系</text>
+<path d="M713 359 h260" fill="none" stroke="black" stroke-width="5"/>
+<path d="M843 359 L843.0 349.0" fill="none" stroke="black" stroke-width="5"/>
+<polygon points="843,336 835.72,349.0 850.28,349.0" fill="black"/>
+<rect x="594" y="392" width="238" height="102" rx="0" fill="#A4A3E0" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="713.0" y="451.75" font-size="25" font-weight="400" fill="#091621">标定点数据</text>
+<path d="M713 392 V359" fill="none" stroke="black" stroke-width="4"/>
+<rect x="854" y="392" width="238" height="102" rx="0" fill="#A4A3E0" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="973.0" y="451.75" font-size="25" font-weight="400" fill="#091621">最小二乘法</text>
+<path d="M973 392 V359" fill="none" stroke="black" stroke-width="4"/>
+<path d="M534 300 L589.0 300.0" fill="none" stroke="#24235B" stroke-width="5"/>
+<polygon points="606,300 589.0,290.48 589.0,309.52" fill="#24235B"/>
+<path d="M570 523 L570.0 547.0" fill="none" stroke="#24235B" stroke-width="6"/>
+<polygon points="570,564 579.52,547.0 560.48,547.0" fill="#24235B"/>
+<rect x="301" y="836" width="538" height="44" rx="0" fill="#BAE0E3" stroke="#73BFC5" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="570.0" y="866.4" font-size="24" font-weight="400" fill="#091621">是否满足要求</text>
+</g></svg>
