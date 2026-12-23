@@ -15,28 +15,36 @@ const rules={"abstract":["摘要",["研究问题与主要贡献",2,"研究对象
  const raw=Math.round(1000*got/full)/100,final=critical?Math.min(5,raw):raw;
  return {pending,full,got,raw,final,grade:critical?'先修正实质错误':final>=9?'优秀':final>=8?'较好':final>=6?'及格':'需重写或补证'}
 };
-const el=id=>document.getElementById(id),keys=Object.keys(rules),state=Object.fromEntries(keys.map(k=>[k,{answers:rules[k].slice(1).map(()=>null),notes:rules[k].slice(1).map(()=>''),critical:false,issue:''}]));
+const el=id=>document.getElementById(id),keys=Object.keys(rules),state=Object.fromEntries(keys.map(k=>[k,{answers:rules[k].slice(1).map(()=>null),notes:rules[k].slice(1).map(()=>''),critical:false,issue:'',partial:false}]));
 let current='figures';
 const result=k=>calc(rules[k].slice(1).map(x=>x[1]),state[k].answers,state[k].critical);
 const info=r=>r.final===null?r.grade+(r.pending?' '+r.pending+' 项':''):r.final.toFixed(2)+' / 10　'+r.grade;
 const choices=[['','请选择'],['1','完整'],['0.5','部分'],['0','缺失或错误'],['na','不适用']];
+function evidence(k){
+ const s=state[k],items=[];
+ if(s.partial)items.push('只评片段');
+ if(s.answers.some((v,i)=>v!==null&&!s.notes[i].trim()))items.push('缺分项依据');
+ if(s.critical&&!s.issue.trim())items.push('缺实质错误说明');
+ return items.join('，');
+}
+const labelFor=k=>info(result(k))+(evidence(k)?'（暂评，'+evidence(k)+'）':'');
 function calcReport(){
  let lines=['science_V2.1.1　'+el('title').value];
- el('summary').textContent=keys.map(k=>rules[k][0]+'　'+info(result(k))).join('　｜　');
- for(const k of keys){const s=state[k],r=result(k);if(k!==current&&s.answers.every(x=>x===null)&&!s.critical&&!s.notes.some(Boolean)&&!s.issue)continue;
- lines.push('',rules[k][0]+'　'+info(r)+(r.raw===null?'':'　原始分 '+r.raw.toFixed(2)+'　计入权重 '+r.full));
- rules[k].slice(1).forEach(([title,w],j)=>{let x=s.answers[j];let a=x===null?'待评':x==='na'?'不适用':w*x+'/'+w;lines.push(title+'　'+a+'　'+(s.notes[j]||'未填依据'))});
+ el('summary').textContent=keys.map(k=>rules[k][0]+'　'+labelFor(k)).join('　｜　');
+ for(const k of keys){const s=state[k],r=result(k);if(k!==current&&s.answers.every(x=>x===null)&&!s.partial&&!s.critical&&!s.notes.some(Boolean)&&!s.issue)continue;
+ lines.push('',rules[k][0]+'　'+labelFor(k)+(r.raw===null?'':'　原始分 '+r.raw.toFixed(2)+'　计入权重 '+r.full));
+ rules[k].slice(1).forEach(([title,w],j)=>{let x=s.answers[j];let a=x===null?'待评':x==='na'?'不适用':w*x+'/'+w;lines.push(title+'　'+a+'　'+(s.notes[j].trim()||'未填依据'))});
  if(k==='intro'){for(const [a,b,label] of [[0,3,'引文'],[3,7,'逻辑']]){const z=calc(rules[k].slice(a+1,b+1).map(x=>x[1]),s.answers.slice(a,b));lines.push(label+'　'+(z.raw===null?z.grade:z.got+' / '+z.full))}}
- if(s.critical)lines.push('实质错误，最高 5 分。'+(s.issue||'请填写具体错误'));
+ if(s.critical)lines.push('实质错误，最高 5 分。'+(s.issue.trim()||'请填写具体错误'));
  }
  el('report').textContent=lines.join('\n');let r=result(current);
- el('score').textContent=info(r);el('note').textContent=(r.raw===null?'':'原始分 '+r.raw.toFixed(2)+'。')+(state[current].critical?'实质错误上限为 5 分。':'')+(state[current].answers.some((v,i)=>v!==null&&!state[current].notes[i].trim())?'部分档位缺少依据，当前为暂评。':'');
+ el('score').textContent=labelFor(current);el('note').textContent=(r.raw===null?'':'原始分 '+r.raw.toFixed(2)+'。')+(state[current].critical?'实质错误上限为 5 分。':'')+(state[current].answers.some((v,i)=>v!==null&&!state[current].notes[i].trim())?'部分档位缺少依据，当前为暂评。':'');
 }
 function draw(){
  const s=state[current];el('tabs').innerHTML=keys.map(k=>'<button data-key="'+k+'" aria-pressed="'+(current===k)+'">'+rules[k][0]+'</button>').join('');
- el('work').innerHTML='<section><div class="row"><h2>'+rules[current][0]+'</h2><strong class="score" id="score" aria-live="polite"></strong></div><p class="warn" id="note"></p><small>部分满足取一半。未核实不等于不适用。不适用须说明理由并剔除相应权重。</small>'+rules[current].slice(1).map(([title,w,c],j)=>'<article><div><b>'+title+' · '+w+' 分</b><select aria-label="'+title+' 评分" id="a'+j+'">'+choices.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></div><small>'+c+'</small><textarea id="n'+j+'" aria-label="'+title+' 证据" placeholder="页码、图表或式号，扣分原因和最小修改"></textarea></article>').join('')+'<label><input type="checkbox" id="critical">存在足以改变结论的实质错误</label><textarea id="issue" aria-label="实质错误" placeholder="错在何处，为什么会改变结果"></textarea></section>';
+ el('work').innerHTML='<section><div class="row"><h2>'+rules[current][0]+'</h2><strong class="score" id="score" aria-live="polite"></strong></div><label><input type="checkbox" id="partial">只评片段，保留暂评标记</label><p class="warn" id="note"></p><small>部分满足取一半。未核实不等于不适用。不适用须说明理由并剔除相应权重。</small>'+rules[current].slice(1).map(([title,w,c],j)=>'<article><div><b>'+title+' · '+w+' 分</b><select aria-label="'+title+' 评分" id="a'+j+'">'+choices.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></div><small>'+c+'</small><textarea id="n'+j+'" aria-label="'+title+' 证据" placeholder="页码、图表或式号，扣分原因和最小修改"></textarea></article>').join('')+'<label><input type="checkbox" id="critical">存在足以改变结论的实质错误</label><textarea id="issue" aria-label="实质错误" placeholder="错在何处，为什么会改变结果"></textarea></section>';
  s.answers.forEach((v,j)=>{const a=el('a'+j),n=el('n'+j);a.value=v===null?'':String(v);n.value=s.notes[j];a.onchange=()=>{s.answers[j]=a.value===''?null:a.value==='na'?'na':Number(a.value);calcReport()};n.oninput=()=>{s.notes[j]=n.value;calcReport()}});
- el('critical').checked=s.critical;el('critical').onchange=e=>{s.critical=e.target.checked;calcReport()};el('issue').value=s.issue;el('issue').oninput=e=>{s.issue=e.target.value;calcReport()};calcReport();
+ el('partial').checked=s.partial;el('partial').onchange=e=>{s.partial=e.target.checked;calcReport()};el('critical').checked=s.critical;el('critical').onchange=e=>{s.critical=e.target.checked;calcReport()};el('issue').value=s.issue;el('issue').oninput=e=>{s.issue=e.target.value;calcReport()};calcReport();
 }
 el('tabs').onclick=e=>{if(keys.includes(e.target.dataset.key)){current=e.target.dataset.key;draw()}};
 el('title').oninput=calcReport;
