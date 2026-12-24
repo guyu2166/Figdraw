@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>图表段落核对</title>
+<style>body{margin:auto;padding:22px 4%;max-width:880px;background:#f5f6f4;color:#173544;font:16px/1.7 "Microsoft YaHei",sans-serif}main,section{padding:18px;background:white;border:1px solid #d8e3e3;border-radius:8px;margin:14px auto}h1{font-size:28px}h2{font-size:19px}article{display:grid;grid-template-columns:1fr 70px 70px;gap:9px;align-items:center;margin:10px 0}input[type=text],textarea,select,button{box-sizing:border-box;width:100%;padding:7px;font:inherit;background:white;border:1px solid #b6c6ca;border-radius:5px}textarea{height:92px}aside{position:sticky;bottom:0;background:#143640;color:white;padding:14px}button{cursor:pointer;color:#02574c}small{color:#536b74}@media(max-width:560px){article{grid-template-columns:1fr 1fr}article>:first-child{grid-column:1/-1}}@media print{aside{position:static}button{display:none}}</style>
+<h1>读完这一段，能直接回答什么？</h1>
+<p>先从原作提炼四个读者应能回答的问题。只依据首稿实际写出的内容给分。若需重看图表或重新计算才知道主要答案，该项最高 0.5。缺项不出分。</p>
+<main><input type="text" placeholder="论文、图号和版本"><h2>原作重点 · 6 分</h2><small>每项 1.5 完整直接，1 部分回答，0.5 只提到，0 未回答或相反。右侧两列分别为甲、乙。</small><div id="targets"></div><h2>表达清晰度 · 3 分　及　事实 · 1 分</h2><div id="rest"></div></main>
+<section><label><input type="checkbox"> 主审核实关键错误，最高 5 分</label><textarea placeholder="记录具体依据、分歧及复核意见"></textarea></section><aside id="out"></aside><button id="download">导出本段核对结果</button>
+<script>
+function calculate(x,y,hard){
+ const q=x.map((v,i)=>(v+y[i])/2),points=q.slice(0,4).reduce((a,b)=>a+b,0),clarity=q[4]+q[5]+q[6],fact=q[7],raw=points+clarity+fact
+ const score=Math.min(hard?5:10,raw),gap=Math.abs(x.reduce((a,b)=>a+b,0)-y.reduce((a,b)=>a+b,0))
+ return {points,clarity,fact,raw,score,pass:!hard&&score>=8&&points>=5&&Math.min(...q.slice(0,4))>=1&&clarity>=2.5&&fact>=.75,check:gap>=2}
+}
+const max=[1.5,1.5,1.5,1.5,1,1.5,.5,1],labels=['开头直接交代主要发现','各条件与结果一一对应','次要信息没有挤掉主结果','事实、单位、基准与因果准确']
+max.forEach((v,i)=>{const opt='<select><option value="">待评</option>'+Array.from({length:v*2+1},(_,j)=>'<option>'+j/2+'</option>').join('')+'</select>'
+document.querySelector(i<4?'#targets':'#rest').insertAdjacentHTML('beforeend','<article>'+(i<4?'<input type=text placeholder="问题 '+(i+1)+' 与原文答案">':'<span>'+labels[i-4]+'（'+v+'）</span>')+opt+opt+'</article>')})
+function update(){
+const text=Array.from(document.querySelectorAll('input[type=text],textarea'),v=>v.value.trim()),values=Array.from(document.querySelectorAll('select'),v=>v.value),hard=document.querySelector('[type=checkbox]').checked
+let grade=null,msg='待补全问题、评分及依据'
+if(text.every(Boolean)&&values.every(Boolean)){grade=calculate(...[0,1].map(k=>values.filter((_,i)=>i%2===k).map(Number)),hard)
+ msg='要点 '+grade.points+'/6　表达 '+grade.clarity+'/3　事实 '+grade.fact+'/1　合计 '+grade.score+'/10　'+(grade.pass?'达到要求':'未达到')+(grade.check?'　请复核分差':'')}
+document.querySelector('#out').textContent=msg;return {text,values,hard,grade}}
+document.addEventListener('input',update);update()
+document.querySelector('#download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(update(),null,2)],{type:'application/json'}));a.download='figure-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+</script></html>
