@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>六部分验收 · Science R2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#193345;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:auto;padding:24px 4% 56px}h1,h2,h3,p{margin:.45em 0}h1{font-size:1.9rem}h2{font-size:1.28rem}
+small,p,label{color:#475e67}small,label{font-size:.91rem}section,article{background:white;border:1px solid #cedbdc;padding:18px;margin:14px 0;border-radius:10px;break-inside:avoid}
+input,select,textarea,button{font:inherit;border:1px solid #9fb4b8;padding:8px;border-radius:5px;color:inherit;background:white}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:4px}textarea{resize:vertical}
+button{cursor:pointer;background:#116961;color:white;border:0;padding:8px 14px}button:hover{background:#104942}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:10px 0}
+.grid label{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+aside{position:sticky;top:0;background:#163447;color:white;padding:12px 18px;border-radius:8px;z-index:1}
+output{display:block;font-weight:600;color:#145f5e;overflow-wrap:anywhere}output[data-warn=true]{color:#9e3919}
+.rule{background:#e9f3f0;padding:10px 15px;border-left:3px solid #116961}
+@media(max-width:580px){aside{position:static}main{padding:12px}section,article{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:1.55rem}}
+@media print{button,aside,main{display:none!important}#print{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;font:11pt/1.5 sans-serif}}
+</style>
+<main>
+<small>SCIENCE　/　V2.1.1　·　R2 候选</small>
+<h1>六部分验收与盲测</h1>
+<p>先登记材料和适用任务，再按证据评分。整稿、单节盲测、复核稿分别记录。页面仅核算分数，不联网、不自动保存。关闭前请导出记录。</p>
+<noscript>请在浏览器中启用 JavaScript 以使用离线核算。</noscript>
+<section>
+<div class="grid">
+<label>材料编号与来源<input id="source" autocomplete="off"></label>
+<label>稿次与验收方式<input id="round" autocomplete="off"></label>
+<label>可检验的任务与范围<input id="task" autocomplete="off"></label>
+</div>
+<p>原文有此内容但材料不全，选“缺测”。确无此模块才选“不适用”并写明理由。仅采用现成模型时，E 选“仅模型”并另评 T。</p>
+<p class="rule">0 错误或缺失　·　0.5 仅有线索　·　1 方向正确但缺关键条件　·　1.5 主体完整有局部遗漏　·　2 准确且证据充分</p>
+<small>每行满分 10 分，6 分及格，8 分较好，9 分优秀。各行独立判定，实质错误封顶 5 分。引言文献和逻辑还须分别达到 4/5。</small>
+</section>
+<aside class="bar"><strong id="total" role="status">未评</strong><div class="bar"><button id="download">导出文本</button><button id="paper">打印</button></div></aside>
+<h2>01　六部分</h2><div id="core"></div>
+<p>试验和数值方法、实测和预测涉及不同参照时，分别增行。</p>
+<div class="bar"><button data-add="M">＋ 方法或试验</button><button data-add="R">＋ 结果分析</button></div>
+<h2>02　独立核对</h2>
+<p>原图首读和正文分析分开计分。每个关键图组单列，区分明示标签和独立辨认。合并讨论只评对应功能。T 通过仅表示模型说明达标。</p>
+<div id="extra"></div><button data-add="V">＋ 关键图组</button>
+<h2>03　配对核查</h2>
+<section id="pair">
+<p>按本表左右列录入非负量，逐对核实表头。选择参考量 b，另一列为比较量 a。变化率为 (a − b) / b × 100%。有符号响应先确定比较口径。</p>
+<div class="grid">
+<label>左列名<input id="left"></label><label>左列值<input id="lv" inputmode="decimal"></label>
+<label>右列名<input id="right"></label><label>右列值<input id="rv" inputmode="decimal"></label>
+</div>
+<div class="grid">
+<label>参考量 b<select id="base"><option value="">请选择</option><option value="left">左列</option><option value="right">右列</option></select></label>
+<label>正文方向<select id="claim"><option value="">仅计算</option><option>增加</option><option>减少</option><option>持平</option></select></label>
+<label>正文变化幅度 %（可选）<input id="percent" inputmode="decimal" placeholder="非负，按所填小数位核对"></label>
+</div>
+<label><input type="checkbox" id="comparable"> 两列量纲、单位和统计口径一致，基准高于噪声水平</label>
+<output id="result" role="status"></output>
+<small>配对工具独立于验收分。请将核查结果写入对应行的证据栏，再核对下一对。</small>
+</section>
+</main>
+<div id="print" hidden></div>
+<script id="engine">
+"use strict";
+const sections = {
+ A:["摘要","研究问题","方法和对象","主发现","代表性量值与条件","与全文结论一致"],
+ I:["引言","工程或科学问题","文献选择","引文按论点组合","缺口及推进","任务与证据契合"],
+ E:["理论推导","假设、自由度、边界","变量和量纲","控制关系","关键变换或求解","可检验输出及退化情况"],
+ M:["试验或方法","试件、模型或样本","输入与对照","测量或算法","复现参数","验证设计及边界"],
+ R:["结果分析","参照对象","主趋势","局部反转与反例","定量配对","机理证据强度"],
+ C:["结论","回答研究问题","核心结果与基准","例外或机制依据","工程判断与边界","无新增结果且行文紧凑"],
+ V:["原图","轴与对象","形态","局部特征","配对比较","解释边界"],
+ D:["讨论","问题","证据综合","其他可能解释","范围","可检验含义"],
+ T:["模型说明","假设","模型关系","输入参照","可检验预测","适用边界"]
+};
+const photo=["照片","构件","形态","局部","时序","机制边界"];
+const checks=[["选文",2],["归因",2],["引用位置",1],["对象",1],["递进",1],["缺口",1.5],["回应",1.5]];
+const has=x=>typeof x==="string" && x.trim()!=="";
+function sum(values,maxima){
+ if(!Array.isArray(values)||values.length!==maxima.length)return null;
+ let n=0;
+ for(let i=0;i<maxima.length;i++){
+  const x=values[i];
+  if(typeof x!=="number"||!Number.isInteger(2*x)||x<0||x>maxima[i])return null;
+  n+=x;
+ }
+ return n;
+}
+function score({key,mode,points,sub,evidence,hard,reason}){
+ const empty={raw:null,final:null,failed:false};
+ if(mode==="未评"&&!hard)return {...empty,state:"未评"};
+ if(mode==="缺测"&&!hard)return {...empty,state:"缺测 · 暂评"};
+ if(mode==="不适用"||(key==="E"&&mode==="仅模型")){
+  if(hard)return {...empty,failed:true,state:"暂评 · 实质错误与排除理由冲突"};
+  return {...empty,state:has(evidence)?mode:"暂评 · 缺理由",skip:has(evidence)};
+ }
+ const raw=sum(points,[2,2,2,2,2]);
+ const final=hard&&raw!==null?Math.min(raw,5):raw;
+ const details={raw,final};
+ const issues=[];
+ if(mode!=="完整")issues.push(mode||"范围未定");
+ if(!has(evidence))issues.push("缺证据");
+ if(hard&&!has(reason))issues.push("缺实质错误说明");
+ if(raw===null)issues.push("分项未评全");
+ let failed=!!hard||(final!==null&&final<8);
+ if(key==="I"){
+  const values=Array.isArray(sub)&&sub.length===7?sub:[];
+  const lit=sum(values.slice(0,3),[2,2,1]),logic=sum(values.slice(3),[1,1,1.5,1.5]);
+  Object.assign(details,{lit,logic});
+  if(lit===null||logic===null)issues.push("引言子项未评全");
+  if([lit,logic].some(x=>x!==null&&x<4))failed=true;
+ }
+ const state=issues.length?"暂评 · "+issues.join("、"):failed?"未通过":"通过";
+ return {...details,state,failed,pass:state==="通过"};
+}
+function verdict(rows,registered){
+ const results=rows.map(score);
+ const tested=results.filter(x=>x.pass).length;
+ const failed=results.filter(x=>x.failed).length;
+ const open=results.filter(x=>!x.skip&&!x.pass&&!x.failed).length;
+ const missing=Object.keys(sections).some(k=>!rows.some(r=>r.key===k));
+ const noModel=rows.some(r=>r.key==="E"&&r.mode==="仅模型")&&!rows.some(r=>r.key==="T"&&r.mode==="完整");
+ const pending=!registered||missing||noModel||results.some(x=>!x.skip&&!x.pass&&x.state!=="未通过");
+ const status=failed?"未通过"+(pending?" · 有待核项":""):!tested&&rows.every(r=>r.mode==="未评")?"未评":pending||!tested?"暂评":"适用项通过";
+ return status+"　通过 "+tested+"　未通过 "+failed+"　待核 "+open+(noModel?"　须另评 T":"")+(!registered?"　登记未全":"");
+}
+function pair({left,right,lv,rv,base,comparable,claim,percent=""}){
+ const stop=message=>({message,warn:true});
+ const norm=x=>String(x??"").normalize("NFKC").trim().toLowerCase().replace(/\s+/g,"");
+ const l=norm(left),r=norm(right);
+ if([l,r].some(x=>/^(?:[-—?]*|未知|待核|不明|缺失|未提供|未标注|无|unknown|n\/?a|null|undefined)$/.test(x))||l===r)
+  return stop("请核实两个不同的列名。列序不明时仅记录无序数对。");
+ if(!["left","right"].includes(base))return stop("请指定参考列。");
+ const number=x=>{
+  const s=String(x).trim();
+  if(!/^[+]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s))return NaN;
+  const n=Number(s);
+  return n===0&&/[1-9]/.test(s.split(/e/i)[0])?NaN:n;
+ };
+ const [a,b,an,bn]=base==="left"?[number(rv),number(lv),right,left]:[number(lv),number(rv),left,right];
+ if(!Number.isFinite(b)||b<=0||!Number.isFinite(a))return stop("基准须为正数，比较量须为非负数。请核实两列数值。");
+ if(!comparable)return stop("请核对量纲、单位、统计口径和噪声水平。");
+ const delta=a-b,rate=delta/b*100;
+ if(!Number.isFinite(rate))return stop("结果超出数值范围，请核对输入。");
+ const direction=delta>0?"增加":delta<0?"减少":"持平";
+ const warnings=[];
+ if(claim&&claim!==direction)warnings.push("正文方向矛盾");
+ const p=String(percent).trim();
+ if(p){
+  if(!/^(?:\d+\.?\d*|\.\d+)$/.test(p)||!Number.isFinite(+p))warnings.push("幅度须填非负十进制数");
+  else if(Math.abs(Math.abs(rate)-Number(p))>0.5*10**(-(p.split(".")[1]||"").length)+Number.EPSILON*Math.max(1,Math.abs(rate))*4)
+   warnings.push("正文百分比不符");
+ }
+ const fmt=x=>Number(x.toPrecision(10));
+ const message=an+" 相对 "+bn+"　"+direction+"　a − b = "+fmt(delta)+"　变化率 "+fmt(rate)+"%";
+ return {delta,rate,direction,warn:!!warnings.length,message:[message,...warnings].join("　⚠ ")};
+}
+</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const options=list=>list.map(s=>"<option>"+s+"</option>").join("");
+const fields=list=>list.map(([name,max])=>'<label>'+name+' / '+max+'<select><option value="">未评</option>'+options(Array.from({length:max*2+1},(_,i)=>i/2))+'</select></label>').join("");
+const labels=k=>sections[k].slice(1).map(name=>[name,2]);
+const cards=[];
+function add(key,added=false){
+ const box=document.createElement("article");
+ const modes=["未评","完整","缺测","缺证","来源不明","仅片段"];
+ if(key==="I")modes.push("仅题录");
+ if(key==="E")modes.push("仅模型");
+ modes.push("不适用");
+ box.innerHTML='<div class="bar"><h3>'+key+'　'+sections[key][0]+'</h3><label>材料状态<select class="mode">'+options(modes)+'</select></label></div>'+
+ (key==="V"?'<label>图组类型<select class="view">'+options(["曲线或图表","照片"])+'</select></label>':'')+
+ '<div class="grid points">'+fields(labels(key))+'</div>'+
+ (key==="I"?'<p>文献支撑 / 5</p><div class="grid sub">'+fields(checks.slice(0,3))+'</div><p>逻辑推进 / 5</p><div class="grid sub">'+fields(checks.slice(3))+'</div>':'')+
+ '<label>证据范围与定位、扣分依据和最小修正，或不适用理由<textarea rows="2" class="evidence"></textarea></label>'+
+ '<div class="grid"><label>实质错误<select class="hard"><option value="">无</option>'+options(["核心结论反向","虚构数据或文献","仿真冒充实测","主方程错误"])+'</select></label>'+
+ '<label>错误说明及归因（原文冲突、材料错误、写作失误分列）<input class="reason"></label></div><output></output>';
+ const find=s=>box.querySelector(s);
+ const values=s=>Array.from(box.querySelectorAll(s+" select"),n=>n.value===""?null:Number(n.value));
+ if(key==="V")find(".view").onchange=()=>{
+  const names=find(".view").selectedIndex?photo:sections.V;
+  if(values(".points").some(v=>v!==null)&&!confirm("图组类型变化将清空本组五项分数。确认切换？")){
+   find(".view").selectedIndex=1-find(".view").selectedIndex;
+   return;
+  }
+  find(".points").innerHTML=fields(names.slice(1).map(name=>[name,2]));
+  find(".mode").value="未评";refresh();
+ };
+ const read=()=>({key,mode:find(".mode").value,points:values(".points"),sub:values(".sub"),
+  evidence:find(".evidence").value,hard:find(".hard").value,reason:find(".reason").value,
+  view:find(".view")?.value});
+ const card={box,read};
+ if(added){
+  const remove=document.createElement("button");remove.textContent="移除此增行";
+  remove.onclick=()=>{if(confirm("移除此增行及已填内容？")){cards.splice(cards.indexOf(card),1);box.remove();refresh()}};
+  box.append(remove);
+ }
+ cards.push(card);
+ el("VTD".includes(key)?"extra":"core").append(box);
+ if(added){refresh();find(".mode").focus()}
+}
+function refresh(){
+ const info=["source","round","task"].map(id=>el(id).value);
+ const rows=cards.map(c=>c.read());
+ const overall=verdict(rows,info.every(has));
+ el("total").textContent=overall;
+ const report=["Science R2　六部分验收",...info.map((v,i)=>["材料与来源　","稿次与方式　","任务与范围　"][i]+v),overall];
+ const fmt=x=>x??"—";
+ rows.forEach((row,i)=>{
+  const s=score(row),out=cards[i].box.querySelector("output");
+  const intro=s.lit===undefined?"":"　文献 "+fmt(s.lit)+"/5　逻辑 "+fmt(s.logic)+"/5";
+  const grade=s.final===null?"":s.final>=9?"优秀":s.final>=8?"较好":s.final>=6?"及格":"不足 6 分";
+  out.textContent=s.state+"　原分 "+fmt(s.raw)+"　封顶后 "+fmt(s.final)+"　"+grade+intro+(s.failed&&s.state!=="未通过"?"　未通过":"");
+  out.dataset.warn=!!s.failed;
+  const names=row.view==="照片"?photo:sections[row.key];
+  report.push("",row.key+"　"+names[0]+"　"+row.mode,out.textContent,
+   row.points.map((x,j)=>names[j+1]+" "+fmt(x)).join("　"),
+   ...(row.sub.length?[row.sub.map((x,j)=>checks[j][0]+" "+fmt(x)).join("　")]:[]),
+   "证据与修正　"+row.evidence,"实质错误　"+(row.hard||"无")+"　"+row.reason);
+ });
+ el("print").textContent=report.join("\n");
+}
+function calculate(){
+ const input=Object.fromEntries(["left","right","lv","rv","base","claim","percent"].map(id=>[id,el(id).value]));
+ const result=pair({...input,comparable:el("comparable").checked});
+ el("result").textContent=result.message;el("result").dataset.warn=result.warn;
+}
+Object.keys(sections).forEach(k=>add(k));
+document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(b.dataset.add,true));
+document.addEventListener("input",e=>e.target.closest("#pair")?calculate():refresh());
+document.addEventListener("change",e=>e.target.closest("#pair")?calculate():refresh());
+el("paper").onclick=()=>{refresh();window.print()};
+el("download").onclick=()=>{
+ refresh();
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob(["\uFEFF",el("print").textContent],{type:"text/plain;charset=utf-8"}));
+ link.download="acceptance-R2.txt";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+refresh();calculate();
+</script>
+</html>

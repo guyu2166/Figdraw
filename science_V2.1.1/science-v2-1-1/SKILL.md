@@ -1,16 +1,18 @@
 ---
 name: science-v2-1-1
-description: 结构动力学、结构工程、核电站抗震与隔震论文的中英文写作和审阅。用于从正文提炼摘要、凭图表撰写结果与讨论、组织文献和引言、选择公式推导步骤、撰写试验或数值方法、做分节评分及遮蔽作者解读的复测。Use for structural dynamics manuscripts, figure interpretation, literature synthesis, derivations and experimental reporting.
+description: 结构动力学、结构工程、核电站抗震与隔震论文的中英文写作和审阅。用于从正文提炼摘要、凭图表撰写结果与讨论、组织文献和引言、选择公式推导步骤、撰写试验或数值方法、独立撰写结论、做六部分评分及遮蔽作者解读的复测。Use for structural dynamics manuscripts, figure interpretation, literature synthesis, derivations and experimental reporting.
 ---
 
-# science_V2.1.1
+# science_V2.1.1 · 六节验收候选 R2
+
+写作与评阅先读 [配对与证据核查](references/audit.md)。分节验收读 [六节验收](references/acceptance.md)。按摘要、引言、理论、试验或方法、分析、结论逐节给出命中、差距、证据及判断。独立读图、讨论和单节补测单列。
 
 面向同行写作。用用户给出的稿件、原始数据和可核实文献确定内容。采用作者已有的物理量名、坐标和记号。不要把其他稿件、对话记忆或示例中的数值移入当前工作。
 
 ## 按任务选择工作方式
 
 - 写作或润色时直接给可用段落。审阅时先给影响结论的具体问题和修改建议。用户指定只给正文时，核查在内部完成。
-- 盲写或验证时先读 [遮蔽与复测](references/validation.md)。图析时隔离作者解读、摘要、结论、译文和含答案的图注。盲写摘要时隔离原摘要与译文，可以查正文结论。先保存初稿，再核对作者。未能隔离时明示为回顾分析。
+- 盲写或验证时先读 [遮蔽与复测](references/validation.md)。图析时隔离作者解读、摘要、结论、译文和含答案的图注。仅做摘要任务时隔离原摘要与译文，可以查正文结论。全篇留出时隔离所有作者行文，包括摘要、结论、图注、译文及总结。只给独立准备的事实、原图和书目。先保存初稿，再核对作者。未能隔离时明示为回顾分析。
 - 只读当前任务所需的章节指南。跨节改稿先确定研究问题、方法、证据和结论是否相互对应。摘要最后写。
 
 | 任务 | 必读 | 交付重点 |
@@ -19,6 +21,7 @@ description: 结构动力学、结构工程、核电站抗震与隔震论文的�
 | 引言、相关工作 | [引文与引言](references/introduction.md) | 引用依据与段落推进分别检查 |
 | 动力方程、理论推导、指标 | [推导取舍](references/equations.md) | 让同行能从假设复现关键关系 |
 | 振动台、构件、仿真和验证 | [试验与数据](references/experiments.md) | 从试验对象、输入、测点追溯到报告值 |
+| 结论和讨论收尾 | [独立结论](references/conclusion.md) | 回答问题，保留改变判断的条件和例外 |
 | 摘要、标题与结论对应 | [摘要](references/abstract.md) | 先确定各主要任务的答案，再恢复作者语气 |
 | 评估、打分或比较 | [评分](references/rubric.md) | 每项列证据、分数、扣分依据和最小修改 |
 

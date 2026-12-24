@@ -1,8 +1,13 @@
-# science_V2.1.1
+# science_V2.1.1 · R2 候选
+
+本分支保留调用名，供研究者试用。基准提交 e9e61eb40d5b3fa4ccb1027325fda3b0df2be02d。新增独立结论、表头与参照核查、图内提示分层、理论与模型说明分开验收。[六部分验收量表](science-v2-1-1/references/acceptance.md) 和 [离线验收页](science-v2-1-1/acceptance.html) 用于初稿测试。旧权重编辑页另保留。此候选尚未通过新一轮整篇外部验证。
+
+可用提示：“$science-v2-1-1 分别核对摘要、引言、理论、试验或方法、分析、结论。每节给证据、漏项、分项分数、是否达到8分和最小修正。原图盲读、讨论及补测分列。”
+
 
 结构动力学、结构工程和核电站减隔震方向的中英文写作工具。可根据已知材料写摘要、解读图表、选用文献和组织引言、检查推导，以及撰写振动台试验、构件试验和数值方法。适合按章节调用，无须一次提交全文。
 
-**显示名称**为 `science_V2.1.1`，**调用名称**为 `$science-v2-1-1`。版本号体现在目录、显示名称和调用标识中。独立使用，无须安装 Figdraw、Python、MATLAB 或第三方写作工具。
+**显示名称**为 `science_V2.1.1 · R2 候选`，**调用名称**为 `$science-v2-1-1`。版本号体现在目录、显示名称和调用标识中。独立使用，无须安装 Figdraw、Python、MATLAB 或第三方写作工具。
 
 ## 安装
 
@@ -11,7 +16,7 @@
 也可把下面一段交给本地 Codex。安装规则见 [Codex 官方说明](https://developers.openai.com/codex/skills/)。
 
 ```text
-请从 https://github.com/guyu2166/Figdraw 的 science_V2.1.1 分支读取 science_V2.1.1/science-v2-1-1 子目录，只安装这一项到当前用户的 ~/.agents/skills/science-v2-1-1。保留子目录结构。若已存在同名版本，先检查并备份到扫描目录外，不覆盖未保存的本地修改。核对 SKILL.md、agents/openai.yaml、references 下七份说明和 score.html，报告安装位置和提交号。
+请从 https://github.com/guyu2166/Figdraw 的 science_V2.1.1-R2 分支读取 science_V2.1.1/science-v2-1-1 子目录，只安装这一项到当前用户的 ~/.agents/skills/science-v2-1-1。保留子目录结构。若已存在同名版本，先检查并备份到扫描目录外，不覆盖未保存的本地修改。核对 SKILL.md、agents/openai.yaml、references 下十份说明、score.html 和 acceptance.html，报告安装位置和提交号。
 ```
 
 ## 开始使用
@@ -34,7 +39,7 @@
 
 请先读[分节验收方法](science-v2-1-1/references/validation.md)。原图、重绘和数表材料分别统计。逐篇保留首次稿、扣分依据与复核稿。需要判断能否用于新论文时，留出未参与制定规则的完整论文。评分页仅用于核算，并不评估文字事实。
 
-在项目根目录可用 `node science_V2.1.1/verify.mjs` 复算评分逻辑和五个示例。脚本只读取随附的评分页，使用 Node.js 的内置模块。正常用法无须 Node.js。该检查不覆盖浏览器呈现或稿件质量。
+在项目根目录可用 `node science_V2.1.1/verify.mjs` 复算评分逻辑和五个示例，并用同目录下的 verify-audit.mjs 测试验收页。脚本只读取随附的评分页，使用 Node.js 的内置模块。正常用法无须 Node.js。该检查不覆盖浏览器呈现或稿件质量。
 
 ## 方法参考
 

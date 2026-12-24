@@ -17,7 +17,8 @@ const schema = {
   figures: [2,2,2,2,1,1],
   intro: [2,2,1,1,1,1.5,1.5],
   equations: [2,3,2,2,1],
-  experiments: [2,2,2,2,1,1]
+  experiments: [2,2,2,2,1,1],
+  conclusion: [2,2,2,2,2]
 };
 const levels = [0, 0.5, 1, "na", null];
 let count = 0;
@@ -45,7 +46,7 @@ for (const [key, weights] of Object.entries(schema)) {
     }
   }
 }
-check(count === 231250, "Coverage");
+check(count === 237500, "Coverage");
 
 // Five synthetic engineering checks. These are worked examples, not manuscript grades.
 function near(actual, expected, name) {
