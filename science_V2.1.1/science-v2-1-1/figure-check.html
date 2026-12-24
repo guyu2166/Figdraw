@@ -4,18 +4,18 @@
 <p>评分前，先另存题名或小节问题，以及最重要的判断。只按首稿写出的内容给分。原文覆盖度和整篇验收单独报告。</p>
 <main>
 <label>研究题名或图表问题<input id="title" type="text"></label>
-<label>预先确定的主要判断<textarea id="goal"></textarea></label>
+<label>预先确定的主要判断及所需证据，含等价的定性判据<textarea id="goal"></textarea></label>
 <h2>独立评阅　·　甲 / 乙</h2>
 <p>首尾读完能否复述研究贡献和总体效果？遮住数字再读，是否仍能看出图中最重要的规律？</p>
 <div id="work"></div>
-<small>主旨或核心答案低于 2 分、取舍低于 1.5 分时最高 7.5 分。关键错误最高 5 分。各项先取两人均值，总分至少 8，前两项各至少 2.5，取舍至少 1.5，末两项各至少 0.75 才能通过。</small></main>
-<section><label><input id="hard" type="checkbox"> 主审核实关键事实错误</label><label>摘出直接作答的句子，记录两位评者依据与复核意见<textarea id="basis"></textarea></label></section>
+<small>主旨或核心答案低于 2 分、取舍低于 1.5 分或主审确认缺少关键证据时最高 7.5 分。关键错误最高 5 分。各项先取两人均值，总分至少 8，前两项各至少 2.5，取舍至少 1.5，末两项各至少 0.75 才能通过。</small></main>
+<section><label><input id="missing" type="checkbox"> 主审确认缺少关键证据。判断充分的定性发现无需勾选</label><label><input id="hard" type="checkbox"> 主审核实关键事实错误</label><label>摘出直接作答的句子，记录两位评者依据与复核意见<textarea id="basis"></textarea></label></section>
 <aside id="out" aria-live="polite"></aside><button id="download">导出本次记录</button>
 <script>
-function calculate(x,y,hard){
+function calculate(x,y,hard,missing=false){
  const q=x.map((v,i)=>(v+y[i])/2),raw=q.reduce((a,b)=>a+b,0)
  const gap=Math.abs(x.reduce((a,b)=>a+b,0)-y.reduce((a,b)=>a+b,0))
- const score=Math.min(raw,hard?5:(q[0]<2||q[1]<2||q[2]<1.5)?7.5:10)
+ const score=Math.min(raw,hard?5:(missing||q[0]<2||q[1]<2||q[2]<1.5)?7.5:10)
  return {q,raw,score,pass:!hard&&score>=8&&q[0]>=2.5&&q[1]>=2.5&&q[2]>=1.5&&q[3]>=.75&&q[4]>=.75,check:gap>=2||Math.abs(x[0]-y[0])>=1||Math.abs(x[1]-y[1])>=1}
 }
 const el=id=>document.getElementById(id)
@@ -26,15 +26,15 @@ max.forEach((v,i)=>{
  el('work').insertAdjacentHTML('beforeend','<article><span>'+labels[i]+'（'+v+'）</span>'+['甲','乙'].map(w=>'<select aria-label="'+w+labels[i]+'">'+opts+'</select>').join('')+'</article>')
 })
 function update(){
- const text=['title','goal','basis'].map(i=>el(i).value.trim()),values=Array.from(document.querySelectorAll('select'),v=>v.value),hard=el('hard').checked
+ const text=['title','goal','basis'].map(i=>el(i).value.trim()),values=Array.from(document.querySelectorAll('select'),v=>v.value),hard=el('hard').checked,missing=el('missing').checked
  let grade=null,msg='待填写问题、主要判断、分数和评阅依据'
  if(text.every(Boolean)&&values.every(Boolean)){
-  grade=calculate(...[0,1].map(k=>values.filter((_,i)=>i%2===k).map(Number)),hard)
+  grade=calculate(...[0,1].map(k=>values.filter((_,i)=>i%2===k).map(Number)),hard,missing)
   msg='原始分 '+grade.raw+'　最终分 '+grade.score+' / 10　'+(grade.pass?'达到要求':'未达到')+(grade.check?'　须复核分歧':'')
  }
  el('out').textContent=msg
  el('download').disabled=!grade
- return {version:'R6.2',text,labels,values,hard,grade}
+ return {version:'R6.3',text,labels,values,hard,missing,grade}
 }
 document.addEventListener('input',update);update()
 el('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(update(),null,2)],{type:'application/json'}));a.download='focus-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
