@@ -34,7 +34,7 @@ function update(){
  }
  el('out').textContent=msg
  el('download').disabled=!grade
- return {version:'R6.3',text,labels,values,hard,missing,grade}
+ return {version:'R6.3.1',text,labels,values,hard,missing,grade}
 }
 document.addEventListener('input',update);update()
 el('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(update(),null,2)],{type:'application/json'}));a.download='focus-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
