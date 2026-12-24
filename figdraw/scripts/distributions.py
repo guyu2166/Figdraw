@@ -15,7 +15,9 @@ def panel_labels(fig, axs, titles, *, gap=3, fontsize=9):
     for row in axs:
         fig.align_xlabels(row)
         def xlabel_box(renderer, row=row):
-            return Bbox.union([ax.xaxis.label.get_window_extent(renderer) for ax in row])
+            # A sibling drawn later may still have its label position in the
+            # previous backend's display units. Measure each XAxis afresh.
+            return Bbox.union([ax.xaxis.get_tightbbox(renderer) or ax.bbox for ax in row])
         for ax in row:
             i = len(captions)
             captions.append(ax.annotate(f"({chr(97+i)}) {names[i]}", xy=(.5, 0),

@@ -38,13 +38,18 @@ def choose(task, *, series=None, panels=None, dense=None):
             return result(key, "采用明确指定的样式。")
 
     multi = (panels or 1) > 1 or has(r"多工况|分面|多条件|多联|(?:[两三四五六多]|[2-9])\s*(?:条地震|种工况|个工况)|多条记录|分行|多个面板|panels|subplots")
-    timed = has(r"时程|时间历程|随时间|连续记录|连续响应|波形|时序|信号|time[ -]histor(?:y|ies)|waveform|time series|versus time|vs\.? time|as a function of time|over time")
+    multi = multi or has(r"(?:two|three|four|multiple|several|different|\d+)\s+(?:peak ground accelerations?|pga levels?|excitation levels?|loading cases?|ground motions?)|(?:两|三|多|\d+)(?:种|组|个|档)?(?:激励水平|输入强度|地震动强度)")
+    timed = has(r"(?:displacement|acceleration|force|velocity|response|stress|strain)\s+histor(?:y|ies)\b|时程|时间历程|随时间|连续记录|连续响应|波形|时序|信号|time[ -]histor(?:y|ies)|waveform|time series|versus time|vs\.? time|as a function of time|over time")
     flow = has(r"流程|路线|研究框架|技术框架|研究阶段|论文架构|方案演进|需求.*(?:局限|改进)|flow\s*chart|roadmap|workflow")
     loop = has(r"未收敛.*(?:返回|继续|重算)|返回.*迭代|重复直到|直至收敛|收敛判断|是否收敛|回到上一步|repeat until|until convergence")
     if (flow or loop) and has(r"模拟退火|降温|概率接受|最优解|优化算法|annealing|optimization algorithm") and not has(r"黑白|monochrome"):
         return result("D09", "区分当前解和历史最优解，逐一核对循环入口和停止条件。")
     if not flow and has(r"惯容|inerter") and has(r"等效|机理图|构造图|剖面|工作原理|装置原理|mechanism|equivalent|schematic of (?:an? |the )?(?:fluid )?inerter"):
         return result("F14", "将装置构造和两端力学模型对应，核对相对运动和元件连接。")
+    # Preserve explicit chart choices. A cross-section can also mean a geometric drawing.
+    if not flow and not has(r"热力?图|箱线|直方|柱状|柱图|heat.?map|box.?plot|histogram|bar chart|photo|实拍|照片"):
+        if has(r"震源|震中投影|地震定位|hypocent(?:re|er)|seismicity") and has(r"深度|剖面|depth|cross.section"):
+            return result("B10", "距离与深度用散点，核对深度正向和纵横比例。参考面单独成线，重合点不抖动。", "F13")
     if not flow and has(r"(?:高度|沿高|沿楼层|沿深度).*(?:分布|应变|剖面|变化)|应变.*高度|(?:height|strain) profile|strain (?:versus|vs\.?) height") and not has(r"热力?图|箱线|直方|heat.?map"):
         return result("F13", "按测点高度连线，注明有依据的限值和实测极值。")
     if has(r"试验照片标注|试验图.*标|照片.*箭头|现场.*(?:步骤|引线)|实拍.*(?:标注|拼接)|photo annotation|annotate.*photo"):
@@ -139,6 +144,13 @@ def choose(task, *, series=None, panels=None, dense=None):
                       "独立时程保持原值。仅同尺度、非负且有序的少量曲线可填色。")
     if has(r"本构示意|本构关系|应变分解"):
         return result("A17b", "按定义绘出斜率、投影及符号。")
+    if not timed and has(r"阶次|模态序号|各阶|第.{1,8}阶|\b(?:vibration |modal )?modes?\s+(?:order|\d)|mode number"):
+        if has(r"误差|残差|偏差|\berrors?\b|\bresiduals?\b"):
+            if has(r"逐格|逐项读数|精确读数|查表|each cell|exact values|look.?up table"):
+                return result("F07", "按方法分块，共用色阶，单元格显示数值和原始精度。")
+            return result("A15", "逐阶比较先匹配振型。可比才连线，各组共用纵轴，缺阶断线。", "F07")
+    if not timed and has(r"残差|失配|均方根误差|目标函数|misfit|residual|objective function") and has(r"扫描|试算|参数遍历|阈值|参考线|trial |sweep|reference (speed|value|line)"):
+        return result("A15", "实测或计算的离散点优先，参考值用独立线型，区分样本最小值与推断区间。", "E11")
     if has(r"频响|频谱|反应谱|功率谱|frs(?![a-z])|spectrum|frequency response"):
         return result("C20a", "频谱先核对单位与频带。线性频率保留线性轴。")
     if has(r"拟合|回归|拟合参数|散点|regression|scatter"):

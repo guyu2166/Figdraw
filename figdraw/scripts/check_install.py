@@ -15,6 +15,17 @@ def check():
     if len(entries) < 88 or not {"E13", "D05", "D06", "D07"} <= entries.keys():
         raise RuntimeError("Incomplete style index")
     cases = [
+        ("Compare velocity histories at two excitation levels", "C12"),
+        ("两档输入强度的位移时程", "C12"),
+        ("Compare acceleration histories at one intensity", "C05b"),
+        ("各阶频率误差逐格读取", "F07"),
+        ("各阶频率误差的柱状图", "A14"),
+        ("第2至9阶误差随阶次的变化", "A15"),
+        ("误差随试算参数扫描的变化，用残差表示", "A15"),
+        ("Depth section of relocated hypocenters", "B10"),
+        ("震源深度剖面", "B10"),
+        ("震源深度直方图", "E15"),
+        ("混凝土梁截面配筋剖面", "A01"),
         ("输入能量与两项耗能随时间变化", "E13"),
         ("分阶段图文技术路线，附模型小图和方法", "D05"),
         ("算法流程，未收敛返回迭代", "D06"),
