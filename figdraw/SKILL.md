@@ -68,6 +68,8 @@ description: 为论文、项目申报或科研汇报绘图、改图、组版、�
 - 依照[绘制方法](references/drawing.md)调用 [Python 曲线与柱图工具](scripts/figstyle.py)、[矢量示意图工具](scripts/schematic.py)、[四版流程图工具](scripts/flowplates.py)、[分数刻度、双图例和比例尺](scripts/calibrated.py)、[图文和算法流程工具](scripts/flow_extra.py)、[统计分布和谱线工具](scripts/distributions.py)、[色表](assets/styles.json)和[基础样式](assets/structure.mplstyle)。已有数据或几何文件可作输入。按任务选择 Python 或 Origin 输出。
 - 按实际刊印宽度检查负号、上下标、峰值位置、范围、图例遮挡、灰度区分、端点和子图次序。按需交付可编辑矢量图、预览和可重跑的源文件，给出简短的选图理由和影响复现的偏差。除非用户要求追溯，不必在图上或答复中列样图编号。
 
+工程时程、滞回、结构受力、支承拓扑和控制回路，在初绘前按[工程图初绘与复核](references/engineering.md)确定比较单元和方向。导出后用 [PDF 文字与线条检查](scripts/inspect_proof.py) 检查实际刊宽、字体、穿字和越界，逐条确认警告。
+
 用[画布检查](scripts/layout_check.py)与[导出文件检查](scripts/export_check.py)辅助复核。信号、网络、箱线与热图、力学、照片的细则与调用方式见[专题绘制说明](references/specialized.md)。
 
 安装后可从技能目录运行 `python -B scripts/check_install.py` 检查选图、依赖、字体与示例。仅测试选图用 `--selection-only`。绘图依赖列于 [requirements.txt](requirements.txt)。
