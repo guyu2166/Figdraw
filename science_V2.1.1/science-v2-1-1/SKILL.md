@@ -3,7 +3,9 @@ name: science-v2-1-1
 description: 结构动力学、结构工程、核电站抗震与隔震论文的中英文写作和审阅。用于从正文提炼摘要、凭图表撰写结果与讨论、组织文献和引言、选择公式推导步骤、撰写试验或数值方法、独立撰写结论、做六部分评分及遮蔽作者解读的复测。Use for structural dynamics manuscripts, figure interpretation, literature synthesis, derivations and experimental reporting.
 ---
 
-# science_V2.1.1 · 六节验收试验版 R6
+# science_V2.1.1 · 六节验收试验版 R6.1
+
+写摘要、图表分析和结论时，先读[从材料中选出最重要的发现](references/reader-first.md)。按这一原则取舍信息。只有影响主判断或其适用范围的条件才展开。若分节说明给出许多可选数据，不把这些选项逐一写进正文。
 
 写图表分析先读 [让读者直接读出结果](references/focus-result.md)。单段图析对照用 [读者问题评分](references/readout.md) 和 [图析核算页](figure-check.html)。图表内容的取舍以本页所引图析规则为先。整篇的六节分数与单段评分分开报告。
 
