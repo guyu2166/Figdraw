@@ -116,10 +116,13 @@ def render(folder):
 
 
 if __name__ == "__main__":
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--version", action="version", version=f"Figdraw {version}")
     cli.add_argument("--output", type=Path, help="Parent directory for a new preview folder")
     cli.add_argument("--selection-only", action="store_true", help="No plotting dependencies needed")
     args=cli.parse_args()
+    print(f"Figdraw {version}")
     check()
     if not args.selection_only:
         if args.output:

@@ -1,5 +1,5 @@
 interface:
-  display_name: Figdraw
+  display_name: Figdraw 2.6.8
   short_description: 根据数据、图意和版面自动选择科研曲线、示意图与流程图的画法
   default_prompt: 请用 $figdraw 根据所给数据或草图自动选择图型与排版，用 Python 或 Origin 导出，打开成图核验后交付可编辑图和源文件。
 policy:

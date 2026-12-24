@@ -1,15 +1,21 @@
-# Figdraw
+# Figdraw 2.6.8
 
 用一句话说明要比较的对象、要呈现的关系或要标注的部件。Figdraw 会读取数据、草图和交付要求，自动选择画法与版式。也可以指定样图编号，或只指定线型、颜色、版式中的一项。
 
 [风格索引](figdraw/references/atlas.tsv)收录 **16 类、88 份参考**。[样式参数](figdraw/assets/styles.json)包含 **19 套配色与线型**。仓库提供 **9 种流程图版式、34 幅可编辑 SVG 示例**。示例由 Python 绘制，数据和参数仅作演示。参考原图、试验照片与商业字体未随仓库发布。
+
+## 2.6.8 更新内容
+
+- 首绘前先从数据中找出主要差异、比较条件和例外，再决定标注内容和图例位置。见[首绘前的判断](figdraw/references/purpose.md)。
+- 导出前检查曲线和标注的冲突。导出后复核 PDF 内密集短线段穿字、字号与字体。
+- 盲测只评价首个成功导出的版本。读者先独立概括发现，再回答预设问题。见[独立读图评分](figdraw/references/first-read.md)。
 
 ## Windows 和 macOS 安装或更新
 
 把下段文字发给本机 Codex。再次执行可检查更新。用户级目录及加载方式见 [Codex 官方说明](https://developers.openai.com/codex/skills/)。
 
 ```text
-请为当前用户安装或更新 Figdraw，来源为 https://github.com/guyu2166/Figdraw/tree/main/figdraw 。自动识别 Windows 或 macOS，读取 main 最新版本并记录提交号。先查同名技能，已有版本先备份到技能扫描目录外，保留本地修改，避免重复安装。将仓库的 figdraw 子目录整体安装到用户级 ~/.agents/skills/figdraw，~ 按当前用户主目录解析，确认 SKILL.md 在该目录根层。使用独立的 Python 3.10+ 虚拟环境，按安装目录内的 requirements.txt 安装依赖。在临时目录运行安装目录下的 scripts/check_install.py，打开生成的示例和验图报告，核对自动选图、Times New Roman 和宋体 SimSun。若缺字体，只报告缺项并保留排版预览。告诉我安装路径、Python 路径、提交号和检查结果。
+请为当前用户安装或更新 Figdraw，来源为 https://github.com/guyu2166/Figdraw/tree/main/figdraw 。自动识别 Windows 或 macOS，读取 main 最新版本并记录提交号及 figdraw/VERSION 中的版本号。先查同名技能，已有版本先备份到技能扫描目录外，保留本地修改，避免重复安装。将仓库的 figdraw 子目录整体安装到用户级 ~/.agents/skills/figdraw，~ 按当前用户主目录解析，确认 SKILL.md 在该目录根层。使用独立的 Python 3.10+ 虚拟环境，按安装目录内的 requirements.txt 安装依赖。在临时目录运行安装目录下的 scripts/check_install.py，打开生成的示例和验图报告，核对自动选图、Times New Roman 和宋体 SimSun。若缺字体，只报告缺项并保留排版预览。告诉我安装路径、Python 路径、安装版本、提交号和检查结果。
 ```
 
 如果安装后没有显示，可重启 Codex。安装目录内的脚本可跨平台运行。正式出图前在本机核对 Times New Roman 和宋体 SimSun。若只需英文图，需核对 Times New Roman。没有可用的 Origin 时使用 Python。
@@ -30,7 +36,7 @@
 
 - 仅用 Python 或 Origin 直接导出。保留 Python 源文件或 Origin 工程。所有图型，包括流程图、神经网络、力学示意和照片标注，均不采用 AI 生图、补绘或带水印的截图。
 - 英文和数字用 Times New Roman，中文用宋体 SimSun，默认常规字重，按要求加粗。每组子图号及短标题置于对应图的正下方，排在横轴标题之后，同排基线对齐。见[字体、图例与比例尺](figdraw/references/geometry.md)。
-- 导出前查画布，导出后回读实际文件并逐幅打开。对照数据、参考和最终版面检查单位、峰值、颜色、线型、标注、遮挡、字体与水印。修正后重新导出并验图。详见[验图步骤](figdraw/references/inspection.md)。
+- 导出前查画布，导出后回读实际文件并逐幅打开。对照数据、参考和最终版面检查单位、峰值、颜色、线型、标注、遮挡、字体与水印。常规交付修正后重新导出并验图。首绘盲测只记录发现的问题，保留首次输出。详见[验图步骤](figdraw/references/inspection.md)。
 - [画布检查](figdraw/scripts/layout_check.py)提供几何警告。[文件检查](figdraw/scripts/export_check.py)支持 SVG、PDF、PNG 与 TIFF。报告记录声明的导出软件，无法仅凭图像证明来源或识别所有水印。位图字体须回查源图。示例 SVG 可用于检查布局，屏幕显示取决于本机字体。
 
 ## 图例
@@ -96,13 +102,14 @@
 
 ```sh
 python -m pip install -r requirements.txt
+python -B figdraw/scripts/check_install.py --version
 python -B figdraw/scripts/check_install.py --output output
 python -B figdraw/scripts/select_style.py "实测和预测波形、局部放大与反应谱"
 python -B figdraw/scripts/profiles.py output
 python -B figdraw/scripts/export_check.py output/F13.svg --engine Python --out review --preview
 ```
 
-安装自检包含 39 项选择测试、字体检测、6 幅 SVG 的生成和回读。仅测选图可使用 `--selection-only`。演示排版模式不作为正式出图。正式运行 figstyle.export 会检查 Matplotlib 画布，并将支持格式的检查报告写入图名加 `-review` 的同级文件夹。Origin 导出后单独运行 export_check.py，去掉 `--preview` 并将来源改成 `--engine Origin`。
+安装自检包含 50 项选择测试、字体检测、6 幅 SVG 的生成和回读。仅测选图可使用 `--selection-only`。演示排版模式不作为正式出图。正式运行 figstyle.export 会检查 Matplotlib 画布，并将支持格式的检查报告写入图名加 `-review` 的同级文件夹。Origin 导出后单独运行 export_check.py，去掉 `--preview` 并将来源改成 `--engine Origin`。
 
 ### 最小曲线示例
 
