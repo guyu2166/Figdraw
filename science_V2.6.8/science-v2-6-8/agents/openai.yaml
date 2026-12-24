@@ -1,0 +1,4 @@
+interface:
+  display_name: "science_V2.6.8"
+  short_description: "结构动力学与地震工程论文写作，核对多因素对照、机理和双语范围"
+  default_prompt: "请用 $science-v2-6-8 撰写或审阅指定章节，突出研究贡献，核对比较对象、物理量和中英文证据范围。"

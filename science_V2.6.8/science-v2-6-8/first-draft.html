@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首稿核查 · science_V2.6.8</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif;background:#f5f6f3;color:#192f39;margin:0}header{background:#153d42;color:#fff}main,header div{width:min(950px,92%);margin:auto;padding:24px 0}header small{color:#b4e5de;letter-spacing:.1em}h1,h2{line-height:1.4;margin:.4em 0;font-weight:600}h1{font-size:29px}h2{font-size:21px;color:#144a4e}p{margin:8px 0}section{padding:20px 24px;background:white;border:1px solid #d6dfdd;border-radius:10px;margin:0 0 20px}label{display:block;font-size:15px;font-weight:550}input,textarea,select,button{font:inherit;color:inherit;border:1px solid #a7bcb9;background:white;border-radius:5px;padding:8px;width:100%;min-width:0}input,textarea,select{display:block;margin:4px 0 11px}input[type=checkbox]{display:inline-block;width:auto;margin:6px}textarea{resize:vertical;min-height:76px}button{cursor:pointer;width:auto;background:#185a59;color:white;margin:6px 12px 6px 0}button:disabled{opacity:.45;cursor:default}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}small{color:#465965}output{display:block;background:#e8f3ee;padding:12px 16px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}aside{position:sticky;bottom:0;background:#f5f6f3;padding:2px 0 8px}a{color:#14615d}.pair{display:grid;grid-template-columns:1fr 76px 76px;align-items:center;gap:10px}.pair select{margin:4px 0}.pair>span{line-height:1.45}#headrow{font-weight:600;color:#436665}#result{font-weight:600}#basis{min-height:110px}@media(max-width:540px){.pair{grid-template-columns:1fr 58px 58px;gap:5px;font-size:14px}section{padding:14px}aside{position:static}}@media print{aside{position:static}button{display:none}section{break-inside:avoid}textarea{height:auto}}
+</style></head><body>
+<header><div><small>SCIENCE V2.6.8　/　双人评阅</small><h1>从首稿核对研究结论</h1><p>先按题名确定问题。给两位评阅者分别评分后，再由主审查证分歧。可离线使用，关闭页面前请导出。</p></div></header>
+<main>
+<section><h2>01　确定本段任务</h2>
+<div class="row"><label>稿件代号与版本<input id="paper"></label><label>评阅部分<select id="part"></select></label></div>
+<label>主问题和允许的证据<textarea id="question" placeholder="说明需要区分的效应、最重要的结果和必要条件"></textarea></label>
+<label>证据位置<input id="source" placeholder="图号、表号、页码或试验记录"></label></section>
+<section><h2>02　比较基准复算工具</h2><p>选填。对同一工况和同一非负指标，B 相对 A 是第一步变化，C 相对 B 是第二步变化。C 相对 A 为总变化。仅作复算，不自动加分。</p>
+<div class="row"><label>工况、响应、单位<input id="quantity" placeholder="例如同一记录下的位移峰值 / mm"></label><label>数值类型<select id="unit"><option value="value">非负数值</option><option value="percent">百分数 0 到 100</option></select></label></div>
+<div id="series" class="row"></div>
+<label><input type="checkbox" id="matched">已核对输入、量纲、统计量与参照状态，非零参照高于噪声水平</label>
+<output id="compare" aria-live="polite"></output>
+<small>相对变化按（比较值 − 参照值）÷ 参照值计算。百分数之差另列百分点。若组间还改变其他条件，不能把差值解释为单个因素的作用。</small>
+</section>
+<section><h2>03　五项分数</h2><p>每项完整且准确为 2 分，部分作答为 1 分，错误或缺失为 0 分。每人满分 10 分。等价的定性证据也可得满分。</p>
+<div class="pair" id="headrow"><span>判断依据</span><span>甲</span><span>乙</span></div><div id="items"></div>
+<div class="row"><label>甲的原句和理由<textarea id="judgeA"></textarea></label><label>乙的原句和理由<textarea id="judgeB"></textarea></label></div></section>
+<section><h2>04　逐项复核</h2><p>核对原句及来源，人工判断是否通过。缺少证据或分歧未查清时保持待核状态。</p>
+<div id="checks"></div>
+<label>主审依据及裁决<textarea id="basis" placeholder="注明原句、核实依据以及裁决原因。记录修订，保留首稿成绩。"></textarea></label>
+<label><input id="resolved" type="checkbox">主审已完成必要的分歧核对</label>
+<small>实质错误最高 5 分，主要遗漏最高 7.5 分。两人相差至少 2 分或通过意见不一致时需复核。核算页只处理分数和人工判断，无法替代物理审查。</small></section>
+<aside><output id="result" aria-live="polite"></output><button id="save" disabled>导出本段评阅 JSON</button><a href="acceptance.html">六节完整验收</a></aside></main>
+<script id="logic">
+const fields={
+ A:['摘要','对象及贡献','方法与验证概括','直接回答主问题','代表性证据与条件','英中等效或单语首尾对应'],
+ I:['引言','选文依据','引文归属','问题递进','缺口可验证','响应研究目标'],
+ T:['理论','物理假定','变量与量纲','核心关系','关键变换或判据','可验证输出'],
+ M:['试验与方法','对象','输入及对照','测量或算法','复现条件','验证边界'],
+ R:['结果分析','直接判断','比较对象与条件','同口径量值','反例或判别证据','物理解释及界限'],
+ C:['结论','核心问题','关键依据','范围与例外','机理或工程含义','简洁且无新增主张']
+}
+const checks={B:'B　基准及各项对照是否充分',Q:'Q　物理量、情景、证据和事件时序是否一致',L:'L　中英文的数值、适用范围和主张是否一致'}
+function decide(a,b,risks,resolved){
+ const valid=x=>Array.isArray(x)&&x.length===5&&x.every(k=>[0,1,2].includes(k))
+ if(!valid(a)||!valid(b)||!Array.isArray(risks)||risks.length!==3||!risks.every((x,i)=>['ok','omit','error','pending'].includes(x)||(i===2&&x==='na')))return null
+ const sum=x=>x.reduce((u,v)=>u+v,0),one=sum(a),two=sum(b),raw=(one+two)/2
+ const dispute=Math.abs(one-two)>=2||(one>=8)!==(two>=8)
+ const cap=risks.includes('error')?5:risks.includes('omit')?7.5:10
+ const pending=risks.includes('pending')||(dispute&&!resolved)
+ const final=pending?null:Math.min(cap,raw)
+ return {one,two,raw,cap,dispute,final,status:pending?'待复核':final>=8?'本段达标':'未达标'}
+}
+function pairs(values,percent){
+ if(!Array.isArray(values)||![2,3].includes(values.length)||!values.every(v=>Number.isFinite(v)&&v>=0&&(!percent||v<=100)))return null
+ const out=[]
+ for(const [i,j] of (values.length===2?[[0,1]]:[[0,1],[1,2],[0,2]])){
+  const diff=values[j]-values[i],rate=values[i]===0?null:diff/values[i]*100
+  if(rate!==null&&!Number.isFinite(rate))return null
+  out.push({base:i,target:j,diff,rate})
+ }
+ return out
+}
+</script>
+<script>
+const $=id=>document.getElementById(id),value=id=>$(id).value.trim()
+for(const [k,v] of Object.entries(fields))$('part').add(new Option(v[0],k))
+function paint(){
+ $('items').replaceChildren()
+ fields[value('part')].slice(1).forEach((s,i)=>{
+  const r=document.createElement('div');r.className='pair'
+  const span=document.createElement('span');span.textContent=s;r.append(span)
+  for(const id of ['a','b']){
+   const sel=document.createElement('select');sel.id=id+i;sel.setAttribute('aria-label',(id==='a'?'甲':'乙')+s)
+   sel.add(new Option('—',''));for(const j of ['0','1','2'])sel.add(new Option(j,j));r.append(sel)
+  }
+  $('items').append(r)
+ })
+}
+for(const [k,v] of Object.entries(checks)){
+ const el=document.createElement('label');el.textContent=v;const sel=document.createElement('select');sel.id=k
+ for(const [code,label]of [['pending','待核或缺证'],['ok','已核实'],['omit','主要遗漏'],['error','实质错误']])sel.add(new Option(label,code))
+ if(k==='L')sel.add(new Option('单语任务不适用','na'))
+ el.append(sel);$('checks').append(el)
+}
+for(const k of 'ABC')$('series').insertAdjacentHTML('beforeend','<div><label>'+k+' 组名称<input id="name'+k+'"></label><label>'+k+' 组数值<input inputmode="decimal" id="val'+k+'"></label></div>')
+const fmt=x=>+x.toPrecision(6)
+function update(){
+ const data=Object.fromEntries([...document.querySelectorAll('input,textarea,select')].map(el=>[el.id,el.type==='checkbox'?el.checked:el.value.trim()]))
+ const names=[...'ABC'].map(k=>value('name'+k)),digits=[...'ABC'].map(k=>value('val'+k)),percent=value('unit')==='percent'
+ const n=(digits[2]||names[2])?3:2,doing=Boolean(digits.some(Boolean)||names.some(Boolean)||value('quantity')||data.matched)
+ const good=names.slice(0,n).every(Boolean)&&new Set(names.slice(0,n)).size===n&&digits.slice(0,n).every(v=>/^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(v))
+ const calc=doing&&good&&data.matched&&data.quantity?pairs(digits.slice(0,n).map(Number),percent):null
+ $('compare').textContent=!doing?'未使用配对复算。':!calc?'请补全不同的组名、有效数值、工况和可比性确认。':calc.map(d=>names[d.target]+' 相对 '+names[d.base]+'　差值 '+fmt(d.diff)+(percent?' 个百分点':'')+'　'+(d.rate===null?'基准为零，只报差值':'相对变化 '+fmt(d.rate)+'%')).join('\n')
+ const score=id=>Array.from({length:5},(_,i)=>value(id+i)===''?null:Number(value(id+i)))
+ const grade=decide(score('a'),score('b'),[data.B,data.Q,data.L],data.resolved)
+ const ready=grade&&['paper','question','source','basis','judgeA','judgeB'].every(k=>data[k])&&(!doing||calc)
+ $('result').textContent=!ready?'待填写本段任务、分数和评阅依据，或补全配对复算。':'原始均分 '+grade.raw+'　'+(grade.final===null?'':('最终分 '+grade.final+'　'))+grade.status+((grade.dispute&&!data.resolved)?'　两人意见须复核':'')
+ $('save').disabled=!ready||grade.final===null
+ return {version:'2.6.8',fields:fields[data.part],checks,data,calc,grade}
+}
+paint();update()
+document.addEventListener('input',e=>{if(e.target.id!=='resolved')$('resolved').checked=false;update()})
+$('part').onchange=()=>{paint();for(const k of ['judgeA','judgeB','basis','question','source'])$(k).value='';for(const k of 'BQL')$(k).value='pending';$('resolved').checked=false;update()}
+$('save').onclick=()=>{const state=update();if($('save').disabled)return;const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));link.download='science-2-6-8-'+state.data.part+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)}
+</script></body></html>

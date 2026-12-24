@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>摘要与图析主旨核对</title>
+<style>body{margin:auto;padding:22px 4%;max-width:880px;background:#f5f6f4;color:#173544;font:16px/1.7 "Microsoft YaHei",sans-serif}main,section{padding:18px;background:white;border:1px solid #d8e3e3;border-radius:8px;margin:14px auto}h1{font-size:28px}h2{font-size:19px}article{display:grid;grid-template-columns:1fr 70px 70px;gap:9px;align-items:center;margin:10px 0}input[type=text],textarea,select,button{box-sizing:border-box;width:100%;padding:7px;font:inherit;background:white;border:1px solid #b6c6ca;border-radius:5px}textarea{height:92px}aside{position:sticky;bottom:0;background:#143640;color:white;padding:14px}button{cursor:pointer;color:#02574c}small{color:#536b74}@media(max-width:560px){article{grid-template-columns:1fr 1fr}article>:first-child{grid-column:1/-1}}@media print{aside{position:static}button{display:none}}</style>
+<p><a href="first-draft.html">跨篇首稿的比较和双语复核</a></p><h1>摘要与图析　·　主旨与取舍</h1>
+<p>评分前，先另存题名或小节问题，以及最重要的判断。只按首稿写出的内容给分。原文覆盖度和整篇验收单独报告。</p>
+<main>
+<label>研究题名或图表问题<input id="title" type="text"></label>
+<label>预先确定的主要判断及所需证据，含等价的定性判据<textarea id="goal"></textarea></label>
+<h2>独立评阅　·　甲 / 乙</h2>
+<p>首尾读完能否复述研究贡献和总体效果？遮住数字再读，是否仍能看出图中最重要的规律？</p>
+<div id="work"></div>
+<small>主旨或核心答案低于 2 分、取舍低于 1.5 分或主审确认缺少关键证据时最高 7.5 分。关键错误最高 5 分。各项先取两人均值，总分至少 8，前两项各至少 2.5，取舍至少 1.5，末两项各至少 0.75 才能通过。</small></main>
+<section><label><input id="missing" type="checkbox"> 主审确认缺少关键证据。判断充分的定性发现无需勾选</label><label><input id="hard" type="checkbox"> 主审核实关键事实错误</label><label>摘出直接作答的句子，记录两位评者依据与复核意见<textarea id="basis"></textarea></label></section>
+<aside id="out" aria-live="polite"></aside><button id="download">导出本次记录</button>
+<script>
+function calculate(x,y,hard,missing=false){
+ const q=x.map((v,i)=>(v+y[i])/2),raw=q.reduce((a,b)=>a+b,0)
+ const gap=Math.abs(x.reduce((a,b)=>a+b,0)-y.reduce((a,b)=>a+b,0))
+ const score=Math.min(raw,hard?5:(missing||q[0]<2||q[1]<2||q[2]<1.5)?7.5:10)
+ return {q,raw,score,pass:!hard&&score>=8&&q[0]>=2.5&&q[1]>=2.5&&q[2]>=1.5&&q[3]>=.75&&q[4]>=.75,check:gap>=2||Math.abs(x[0]-y[0])>=1||Math.abs(x[1]-y[1])>=1}
+}
+const el=id=>document.getElementById(id)
+const labels=['主旨 · 题名与贡献或跨组总体判断','核心答案 · 直接回答研究问题','取舍 · 创新与常规方法分清，证据精当','读者理解 · 无需自行拼接或计算','事实 · 条件、方向和数据准确']
+const max=[3,3,2,1,1]
+max.forEach((v,i)=>{
+ const opts='<option value="">待评</option>'+Array.from({length:v*2+1},(_,j)=>'<option>'+j/2+'</option>').join('')
+ el('work').insertAdjacentHTML('beforeend','<article><span>'+labels[i]+'（'+v+'）</span>'+['甲','乙'].map(w=>'<select aria-label="'+w+labels[i]+'">'+opts+'</select>').join('')+'</article>')
+})
+function update(){
+ const text=['title','goal','basis'].map(i=>el(i).value.trim()),values=Array.from(document.querySelectorAll('select'),v=>v.value),hard=el('hard').checked,missing=el('missing').checked
+ let grade=null,msg='待填写问题、主要判断、分数和评阅依据'
+ if(text.every(Boolean)&&values.every(Boolean)){
+  grade=calculate(...[0,1].map(k=>values.filter((_,i)=>i%2===k).map(Number)),hard,missing)
+  msg='原始分 '+grade.raw+'　最终分 '+grade.score+' / 10　'+(grade.pass?'达到要求':'未达到')+(grade.check?'　须复核分歧':'')
+ }
+ el('out').textContent=msg
+ el('download').disabled=!grade
+ return {version:'2.6.8',text,labels,values,hard,missing,grade}
+}
+document.addEventListener('input',update);update()
+el('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(update(),null,2)],{type:'application/json'}));a.download='focus-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+</script></html>
