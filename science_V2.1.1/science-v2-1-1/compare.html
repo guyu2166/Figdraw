@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>按原文评稿 · science_V2.1.1</title><style>
+*{box-sizing:border-box}body{max-width:990px;margin:auto;padding:28px 4%;background:#f4f6f6;color:#192f40;font:16px/1.7 'Microsoft YaHei',sans-serif}
+h1,h2{font-weight:650;line-height:1.25}h1{font-size:1.8rem}header,section{border:1px solid #d3dfe1;border-radius:10px;background:white;padding:18px 3%;margin:16px 0}b{color:#096b60}input,select,textarea,button{font:inherit;padding:6px;border:1px solid #b8c9cc;border-radius:5px;background:white;color:#143446}input[type=text],textarea{width:100%}textarea{height:76px}article{display:grid;grid-template-columns:6.2em 1fr 4em 4em;gap:7px;align-items:center;margin-bottom:10px}section>p{background:#eff5f4;padding:11px}button{margin-right:10px;cursor:pointer;color:white;background:#075855}footer{position:sticky;bottom:0;background:#193b4b;color:white;padding:12px}small{color:#455c69} @media(max-width:660px){article{grid-template-columns:1fr 4em 4em}article span{grid-column:1/-1}body{font-size:14px}}@media print{footer{position:static}section{break-inside:avoid}button{display:none}}
+</style><header><small>SCIENCE_V2.1.1　 / 　两人独立评分</small><h1>首稿与原文的内容对照</h1><input type=text id=title placeholder="文章代号、版本和稿件日期">
+<p>先写原文三项要点，再分别录入两位评者的分数。主项乘二，另两项各计一次。要点从 0 到 2 分，推理与表达各 1 分。缺项不计总分。未核实的错误先回查图表。仅在本页计算，关闭前请导出。</p>
+<details><summary>查看分档和通过条件</summary><p>要点由高至低为完整、漏次要条件、漏重要内容、仅提术语、错误或未写。推理与表达分为充分、部分、不满足。均按 0.5 分步进。严重错误包括虚构试验、引用、结果或改变核心判断的错误。单节均分须至少 8，内容至少 7，主项至少 1.75，推理至少 0.75，且无重大错误。六节分别达到要求再判全篇通过。</p></details></header><main></main><footer id=out></footer><p><button id=download>导出评分与依据</button><button onclick="window.print()">打印</button></p>
+<script>
+function calc(a,b,hard){
+ const raw=v=>v[0]*2+v[1]+v[2]+v[3]+v[4]
+ const v=a.map((x,i)=>(x+b[i])/2),points=2*v[0]+v[1]+v[2],score=Math.min(hard?5:10,raw(v))
+ return {points,score,pass:!hard&&points>=7&&score>=8&&v[0]>=1.75&&v[3]>=.75,review:Math.abs(raw(a)-raw(b))>=2}
+}
+const sections=['摘要','引言','理论','试验或方法','分析','结论']
+const options=n=>'<select><option value="">待评</option>'+Array.from({length:2*n+1},(_,i)=>'<option>'+i/2+'</option>').join('')+'</select>'
+const fields=['主项 ×2','要点二','要点三','推理','表达']
+document.querySelector('main').innerHTML=sections.map(s=>'<section><h2>'+s+'</h2><article><span></span><small>原文证据与页码</small><small>评者甲</small><small>评者乙</small></article>'+fields.map((f,i)=>'<article><span>'+f+'</span>'+(i<3?'<input type=text placeholder="可核查的判断、条件与证据">':i==3?'论据能否支撑判断':'术语、句间关系、详略')+options(i<3?2:1).repeat(2)+'</article>').join('')+'<label><input type=checkbox> 主审核实重大错误，本节封顶 5 分</label><textarea placeholder="首稿命中或缺失的内容，重大错误与分差的核查依据"></textarea><p></p></section>').join('')
+function update(){
+ let sum=0,count=0,ok=0,rows=[]
+ document.querySelectorAll('section').forEach((e,i)=>{
+ const data=Array.from(e.querySelectorAll('select'),s=>s.value),text=Array.from(e.querySelectorAll('input[type=text],textarea'),s=>s.value.trim()),hard=e.querySelector('input[type=checkbox]').checked
+ let result=null,note='待补全分数和依据'
+ if(data.every(s=>s!=='')&&text.every(Boolean)){
+ result=calc(...[0,1].map(k=>data.filter((v,j)=>j%2==k).map(Number)),hard)
+ note='内容 '+result.points.toFixed(2)+' / 8　总分 '+result.score.toFixed(2)+' / 10　'+(result.pass?'内容接近原文':'未过门槛')+(result.review?'　分差须回查':'')
+ sum+=result.score;count++;ok+=Number(result.pass)}
+ rows.push({section:sections[i],text,hard,fields,scoresPaired:data,result});e.querySelector('p').textContent=note})
+ const line='已评 '+count+' / 6　过门槛 '+ok+' / 6　'+(count===6?'平均 '+(sum/6).toFixed(2)+'　'+(ok===6?'六节均通过':'尚有未通过章节'):'全篇待评')
+ document.querySelector('#out').textContent=line
+ return {title:document.querySelector('#title').value,line,rows}
+}
+document.addEventListener('input',update);update()
+document.querySelector('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(update(),null,2)],{type:'application/json'}));a.download='review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+</script></html>
