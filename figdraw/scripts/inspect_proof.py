@@ -5,17 +5,20 @@ import argparse, json, re
 from pathlib import Path
 import fitz
 
-def crosses(a,b,r):
+def length_inside(a,b,r):
     # A closed parametric segment with positive length in the shrunken text box.
     lo,hi=0.,1.
     for p,v,mn,mx in [(a.x,b.x-a.x,r.x0,r.x1),(a.y,b.y-a.y,r.y0,r.y1)]:
         if abs(v)<1e-8:
-            if p<mn or p>mx:return False
+            if p<mn or p>mx:return 0.
         else:
             x,y=sorted(((mn-p)/v,(mx-p)/v))
             lo,hi=max(lo,x),min(hi,y)
-            if lo>=hi:return False
-    return (hi-lo)*abs(b-a)>.85
+            if lo>=hi:return 0.
+    return (hi-lo)*abs(b-a)
+
+def crosses(a,b,r):
+    return length_inside(a,b,r)>.85
 
 def inspect(page, width_mm=None, min_size=6.0):
     if width_mm is not None and width_mm <= 0: raise ValueError("Target width must be positive")
@@ -61,11 +64,16 @@ def inspect(page, width_mm=None, min_size=6.0):
         bounds=stroke['rect']+(-.5,-.5,.5,.5)
         nearby=[(j,r,name) for j,(r,name) in enumerate(items) if j not in flagged and r.intersects(bounds) and not any(box.contains(r) for box in covers)]
         if not nearby:continue
+        # Accumulate visible path length per text box within one stroke.
+        # High-density curves may consist entirely of sub-point segments.
+        lengths={}
         for segment in stroke['items']:
             if segment[0]!='l':continue
             _,p,q=segment
             for j,r,name in nearby:
-                if j not in flagged and crosses(p,q,r):
+                if j in flagged:continue
+                lengths[j]=lengths.get(j,0.)+length_inside(p,q,r)
+                if lengths[j]>.85:
                     flagged.add(j)
                     issues.append(['check-line-through-text',name,round(r.x0,1),round(r.y0,1)])
     if not names:issues.append(['no-live-text','Review outlines or image manually'])
@@ -91,7 +99,11 @@ def test():
         assert any(w[0]=='check-line-through-text' for w in inspect(p)['warnings'])
         assert not crosses(fitz.Point(0,0),fitz.Point(1,1),fitz.Rect(2,2,3,3))
         assert any(w[0]=='no-live-text' for w in inspect(d.new_page())['warnings'])
-    print('OK: seven PDF proof checks')
+        p=d.new_page(width=200,height=80)
+        p.insert_text((15,30),'Value',fontsize=10)
+        p.draw_polyline([(x/5,27) for x in range(400)],color=(.65,.24,.07),dashes='[4 2] 0')
+        assert any(w[0]=='check-line-through-text' and w[1]=='Value' for w in inspect(p)['warnings'])
+    print('OK: eight PDF proof checks')
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
@@ -112,4 +124,3 @@ if __name__=='__main__':
         for row in rows:
             print(row['file'],row['page'],'page width (mm)',row['native_width_mm'],'minimum (pt)',row['min_pt'])
             for w in row['warnings']:print('  ',*w)
-
