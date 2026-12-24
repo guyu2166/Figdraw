@@ -1,4 +1,4 @@
 interface:
-  display_name: "science_V2.1.1 · R2 候选"
+  display_name: "science_V2.1.1 · R3 试验版"
   short_description: "结构动力学与核工程论文写作、图表解读、推导核验、结论与六节评分"
   default_prompt: "请用 $science-v2-1-1 根据附件撰写或审阅指定章节，核对证据，并按十分制给出改进建议。"
